@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>topoyaki</title>
+<meta name="description" content="A system mapping and visualization front end for security data.">
+<style>
+  :root {
+    --bg: #14110f; --panel: #1d1916; --ink: #f1e9df; --dim: #a89c8e;
+    --line: #342d27; --hot: #e8743b; --sauce: #7a3b1d; --nori: #6fae8a;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #faf6f0; --panel: #ffffff; --ink: #231d18; --dim: #6b6157;
+      --line: #e4dbcf; --hot: #c4551f; --sauce: #f3d9c8; --nori: #2f7a55;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 72px; }
+  header { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  h1 { font-size: clamp(2.2rem, 8vw, 3.4rem); line-height: 1; margin: 0; letter-spacing: -0.02em; }
+  h1 span { color: var(--hot); }
+  .tag { color: var(--dim); margin: 10px 0 0; font-size: 1.05rem; }
+  .status {
+    display: inline-block; margin-top: 22px; padding: 4px 12px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--dim); font-size: 0.85rem;
+  }
+  .status b { color: var(--nori); font-weight: 600; }
+  h2 {
+    font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--dim); margin: 44px 0 12px; font-weight: 600;
+  }
+  ol, ul { margin: 0; padding-left: 1.3em; }
+  li { margin: 6px 0; }
+  li b { font-weight: 600; }
+  .cards { list-style: none; padding: 0; display: grid; gap: 10px; }
+  .cards a {
+    display: block; padding: 14px 16px; background: var(--panel);
+    border: 1px solid var(--line); border-radius: 10px; color: inherit; text-decoration: none;
+  }
+  .cards a:hover, .cards a:focus-visible { border-color: var(--hot); outline: none; }
+  .cards .n { color: var(--hot); font-variant-numeric: tabular-nums; margin-right: 10px; font-weight: 600; }
+  .cards small { display: block; color: var(--dim); margin-top: 2px; }
+  a { color: var(--hot); }
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--dim); font-size: 0.9rem; }
+  svg { flex: none; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <svg width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="Six nodes in a tray, linked">
+      <rect x="4" y="16" width="88" height="64" rx="10" fill="none" stroke="var(--line)" stroke-width="2"/>
+      <g stroke="var(--nori)" stroke-width="2" fill="none">
+        <path d="M24 36 L48 36 L72 36 M24 60 L48 60 L72 60 M24 36 L24 60 M48 36 L72 60 M48 60 L72 36"/>
+      </g>
+      <g fill="var(--hot)" stroke="var(--sauce)" stroke-width="2">
+        <circle cx="24" cy="36" r="9"/><circle cx="48" cy="36" r="9"/><circle cx="72" cy="36" r="9"/>
+        <circle cx="24" cy="60" r="9"/><circle cx="48" cy="60" r="9"/><circle cx="72" cy="60" r="9"/>
+      </g>
+    </svg>
+    <div>
+      <h1><span>topo</span>yaki</h1>
+      <p class="tag">A system mapping and visualization front end for security data.</p>
+    </div>
+  </header>
+
+  <span class="status"><b>Design stage.</b> Nothing is built yet.</span>
+
+  <h2>What it is</h2>
+  <p>Topoyaki draws what a set of systems looks like according to the sources that describe them,
+  and shows where those sources disagree. It is a front end only: it does not collect, store or
+  query anything. It reads data exported into its input contract and renders it for people and
+  for language models.</p>
+
+  <h2>Intents</h2>
+  <ol>
+    <li><b>Map and visualize</b> systems, their state, and activity on them.</li>
+    <li><b>Stay tool-agnostic.</b> Sources are handled by class, not by product.</li>
+    <li><b>Presume no source perfect.</b> Trust is graded by how directly a source observes.</li>
+    <li><b>Denote discrepancies</b> between sources, and merge what they agree on.</li>
+    <li><b>Identify what is ephemeral,</b> and keep its history.</li>
+    <li><b>Serve language models and people</b> from the same data.</li>
+    <li><b>Support analytical lenses:</b> MITRE ATT&amp;CK, kill chain, trust boundaries, C4 as a zoom.</li>
+    <li><b>Use 3D where it adds value,</b> and only there.</li>
+    <li><b>Run anywhere a browser does:</b> from a CDN, or as a single page opened from a file.</li>
+  </ol>
+
+  <h2>Decisions so far</h2>
+  <ul class="cards">
+    <li><a href="https://github.com/cablepull/topoyaki/blob/main/docs/adr/0001-scope-and-input-contract.md"><span class="n">0001</span>Scope and input contract<small>Front end only; tool-agnostic by source class.</small></a></li>
+    <li><a href="https://github.com/cablepull/topoyaki/blob/main/docs/adr/0002-claims-discrepancies-and-ephemerality.md"><span class="n">0002</span>Claims, discrepancies, ephemerality<small>Claims instead of facts; nothing is deleted.</small></a></li>
+    <li><a href="https://github.com/cablepull/topoyaki/blob/main/docs/adr/0003-own-renderer-and-constrained-3d.md"><span class="n">0003</span>Own renderer, constrained 3D<small>WebGL2, no runtime dependencies.</small></a></li>
+    <li><a href="https://github.com/cablepull/topoyaki/blob/main/docs/adr/0004-dual-engine.md"><span class="n">0004</span>Dual engine<small>JavaScript as reference, optional WebAssembly, one conformance suite.</small></a></li>
+    <li><a href="https://github.com/cablepull/topoyaki/blob/main/docs/adr/0005-distribution.md"><span class="n">0005</span>Distribution<small>Single-file build, CDN releases, GitHub Pages.</small></a></li>
+    <li><a href="https://github.com/cablepull/topoyaki/blob/main/docs/adr/0006-license-and-attribution.md"><span class="n">0006</span>License and attribution<small>PolyForm Noncommercial 1.0.0.</small></a></li>
+  </ul>
+  <p style="margin-top:14px">Diagrams are Mermaid and live beside each decision in
+  <a href="https://github.com/cablepull/topoyaki/tree/main/docs/adr">docs/adr</a>.</p>
+
+  <footer>
+    Copyright &copy; 2026 Mehmet Yilmaz.
+    <a href="https://github.com/cablepull/topoyaki/blob/main/LICENSE">PolyForm Noncommercial License 1.0.0</a>.
+    Source: <a href="https://github.com/cablepull/topoyaki">github.com/cablepull/topoyaki</a>.
+  </footer>
+</main>
+</body>
+</html>
