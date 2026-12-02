@@ -1,0 +1,485 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://cablepull.github.io/topoyaki/dataset.schema.json",
+ "title": "Topoyaki dataset, contract 1",
+ "description": "See INPUT-CONTRACT.md. The engine is the authority: it reports every problem with a path and draws what it can.",
+ "type": "object",
+ "required": [
+  "topoyaki",
+  "meta"
+ ],
+ "properties": {
+  "topoyaki": {
+   "const": "1"
+  },
+  "meta": {
+   "type": "object",
+   "required": [
+    "asOf"
+   ],
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "title": {
+     "type": "string"
+    },
+    "description": {
+     "type": "string"
+    },
+    "asOf": {
+     "type": "string",
+     "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "ephemeralSeconds": {
+     "type": "number"
+    },
+    "disclaimer": {
+     "type": "string"
+    }
+   }
+  },
+  "feeds": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "class"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:/-]+$"
+     },
+     "name": {
+      "type": "string"
+     },
+     "class": {
+      "enum": [
+       "controlPlane",
+       "identityAndAccess",
+       "runtimeSensor",
+       "eventStore",
+       "derivedAnalyzer",
+       "declaredRecord",
+       "humanAdjudication",
+       "referenceKnowledge"
+      ]
+     },
+     "derivation": {
+      "enum": [
+       "direct",
+       "derived"
+      ]
+     },
+     "upstream": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9._:/-]+$"
+      }
+     },
+     "mechanism": {
+      "type": "string"
+     },
+     "refreshSeconds": {
+      "type": "number",
+      "minimum": 0
+     },
+     "relayedBy": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:/-]+$"
+     }
+    }
+   }
+  },
+  "authority": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "array",
+    "items": {
+     "enum": [
+      "controlPlane",
+      "identityAndAccess",
+      "runtimeSensor",
+      "eventStore",
+      "derivedAnalyzer",
+      "declaredRecord",
+      "humanAdjudication",
+      "referenceKnowledge"
+     ]
+    }
+   }
+  },
+  "boundaries": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:/-]+$"
+     },
+     "name": {
+      "type": "string"
+     },
+     "parent": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:/-]+$"
+     },
+     "kind": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "entities": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "type"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:/-]+$"
+     },
+     "type": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "boundary": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:/-]+$"
+     },
+     "workload": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:/-]+$"
+     },
+     "c4": {
+      "enum": [
+       "context",
+       "container",
+       "deployment"
+      ]
+     },
+     "layer": {
+      "enum": [
+       "network",
+       "workload",
+       "data",
+       "identity"
+      ]
+     }
+    }
+   }
+  },
+  "relationships": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "from",
+     "to"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:/-]+$"
+     },
+     "from": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:/-]+$"
+     },
+     "to": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:/-]+$"
+     },
+     "type": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "claims": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "subject",
+     "attribute",
+     "value",
+     "feed",
+     "observedAt"
+    ],
+    "properties": {
+     "subject": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:/-]+$"
+     },
+     "attribute": {
+      "type": "string",
+      "minLength": 1
+     },
+     "value": {
+      "type": [
+       "string",
+       "number",
+       "boolean"
+      ]
+     },
+     "feed": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:/-]+$"
+     },
+     "observedAt": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+     }
+    }
+   }
+  },
+  "adjudications": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "subject",
+     "attribute",
+     "value",
+     "decidedAt"
+    ],
+    "properties": {
+     "subject": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:/-]+$"
+     },
+     "attribute": {
+      "type": "string"
+     },
+     "value": {
+      "type": [
+       "string",
+       "number",
+       "boolean"
+      ]
+     },
+     "author": {
+      "type": "string"
+     },
+     "decidedAt": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "expectations": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "type"
+    ],
+    "properties": {
+     "type": {
+      "type": "string"
+     },
+     "feed": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:/-]+$"
+     },
+     "class": {
+      "enum": [
+       "controlPlane",
+       "identityAndAccess",
+       "runtimeSensor",
+       "eventStore",
+       "derivedAnalyzer",
+       "declaredRecord",
+       "humanAdjudication",
+       "referenceKnowledge"
+      ]
+     }
+    },
+    "anyOf": [
+     {
+      "required": [
+       "feed"
+      ]
+     },
+     {
+      "required": [
+       "class"
+      ]
+     }
+    ]
+   }
+  },
+  "reference": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "properties": {
+    "framework": {
+     "type": "string"
+    },
+    "version": {
+     "type": "string"
+    },
+    "notice": {
+     "type": "string"
+    },
+    "tactics": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "name"
+      ],
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "techniques": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "name",
+       "tactics"
+      ],
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "tactics": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "coverage": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "technique",
+     "feeds"
+    ],
+    "properties": {
+     "technique": {
+      "type": "string"
+     },
+     "feeds": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9._:/-]+$"
+      }
+     }
+    }
+   }
+  },
+  "flows": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "steps"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:/-]+$"
+     },
+     "name": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "steps": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "id",
+        "technique",
+        "tactic",
+        "entity"
+       ],
+       "properties": {
+        "id": {
+         "type": "string",
+         "pattern": "^[A-Za-z0-9._:/-]+$"
+        },
+        "technique": {
+         "type": "string"
+        },
+        "tactic": {
+         "type": "string"
+        },
+        "entity": {
+         "type": "string",
+         "pattern": "^[A-Za-z0-9._:/-]+$"
+        },
+        "from": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._:/-]+$"
+         }
+        },
+        "time": {
+         "type": "string",
+         "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "note": {
+         "type": "string"
+        },
+        "observedBy": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._:/-]+$"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -50,6 +50,9 @@
   a { color: var(--hot); }
   footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--dim); font-size: 0.9rem; }
   svg { flex: none; }
+  .shots img { display: block; width: 100%; height: auto; border-radius: 6px; margin-bottom: 10px; border: 1px solid var(--line); }
+  .note { color: var(--dim); font-size: 0.9rem; }
+  .status a { margin-left: 6px; }
 </style>
 </head>
 <body>
@@ -71,7 +74,7 @@
     </div>
   </header>
 
-  <span class="status"><b>Design stage.</b> Nothing is built yet.</span>
+  <span class="status"><b>Release 0.1.0.</b> <a href="app/">Open the app</a></span>
 
   <h2>What it is</h2>
   <p>Topoyaki draws what a set of systems looks like according to the sources that describe them,
@@ -92,6 +95,27 @@
     <li><b>Run anywhere a browser does:</b> from a CDN, or as a single page opened from a file.</li>
   </ol>
 
+  <h2>Examples</h2>
+  <ul class="cards shots">
+    <li><a href="app/#example=dashi-labs&view=source"><img src="img/shot-dashi-labs.png" alt="Dashi Labs: cloud-native SaaS" loading="lazy" width="1200" height="720">Dashi Labs: cloud-native SaaS<small>Three cloud accounts, a cluster with constant pod churn, a configuration database that has drifted. Shown: declared vs observed.</small></a></li>
+    <li><a href="app/#example=miso-mutual&view=flow"><img src="img/shot-miso-mutual.png" alt="Miso Mutual: hybrid enterprise" loading="lazy" width="1200" height="720">Miso Mutual: hybrid enterprise<small>Servers the database lists that are gone, devices it misses, and an intrusion from a workstation to the domain. Shown: attack flow.</small></a></li>
+    <li><a href="app/#example=umami-assist&view=flow"><img src="img/shot-umami-assist.png" alt="Umami Assist: AI agent platform" loading="lazy" width="1200" height="720">Umami Assist: AI agent platform<small>What the tool registry allows against what the traces show, and a web page that gives the agent orders. Shown: attack flow.</small></a></li>
+    <li><a href="app/#example=tamago-water&view=map"><img src="img/shot-tamago-water.png" alt="Tamago Water: treatment plant" loading="lazy" width="1200" height="720">Tamago Water: treatment plant<small>A register updated twice a year, a passive monitor on the wire, and a vendor session that reaches a dosing controller. Shown: system map.</small></a></li>
+  </ul>
+  <p class="note">All four environments are contrived. Any similarity to real companies is coincidental.
+  Similarities to how real environments drift and how real intrusions unfold are intended.
+  The same page works <a href="examples/cdn.html">loaded from the CDN</a>, and as
+  <a href="https://github.com/cablepull/topoyaki/blob/main/dist/topoyaki.html">one file opened from disk</a>.</p>
+
+  <h2>Documentation</h2>
+  <ul class="cards">
+    <li><a href="https://github.com/cablepull/topoyaki/blob/main/docs/INPUT-CONTRACT.md">Input contract<small>The dataset format. <span>Schema: dataset.schema.json</span></small></a></li>
+    <li><a href="https://github.com/cablepull/topoyaki/blob/main/docs/ONTOLOGY.md">Ontology<small>Every concept, relation and vocabulary. Also as ontology.json.</small></a></li>
+    <li><a href="https://github.com/cablepull/topoyaki/blob/main/docs/INTERACTIONS.md">Interactions<small>How it works, in UML.</small></a></li>
+    <li><a href="https://github.com/cablepull/topoyaki/blob/main/docs/LLM-GUIDE.md">Guide for language models<small>Embed it, feed it, read its exports.</small></a></li>
+    <li><a href="https://github.com/cablepull/topoyaki/blob/main/RELEASES.md">Releases<small>Every feature, by release.</small></a></li>
+  </ul>
+
   <h2>Decisions so far</h2>
   <ul class="cards">
     <li><a href="https://github.com/cablepull/topoyaki/blob/main/docs/adr/0001-scope-and-input-contract.md"><span class="n">0001</span>Scope and input contract<small>Front end only; tool-agnostic by source class.</small></a></li>
@@ -100,6 +124,10 @@
     <li><a href="https://github.com/cablepull/topoyaki/blob/main/docs/adr/0004-dual-engine.md"><span class="n">0004</span>Dual engine<small>JavaScript as reference, optional WebAssembly, one conformance suite.</small></a></li>
     <li><a href="https://github.com/cablepull/topoyaki/blob/main/docs/adr/0005-distribution.md"><span class="n">0005</span>Distribution<small>Single-file build, CDN releases, GitHub Pages.</small></a></li>
     <li><a href="https://github.com/cablepull/topoyaki/blob/main/docs/adr/0006-license-and-attribution.md"><span class="n">0006</span>License and attribution<small>PolyForm Noncommercial 1.0.0.</small></a></li>
+    <li><a href="https://github.com/cablepull/topoyaki/blob/main/docs/adr/0007-discrepancy-rules-as-built.md"><span class="n">0007</span>When an absence counts<small>Unregistered and ghost need a type that is covered.</small></a></li>
+    <li><a href="https://github.com/cablepull/topoyaki/blob/main/docs/adr/0008-corrections-export.md"><span class="n">0008</span>Corrections export<small>CSV and JSON, carried back by a person.</small></a></li>
+    <li><a href="https://github.com/cablepull/topoyaki/blob/main/docs/adr/0009-engine-boundary-and-measured-speed.md"><span class="n">0009</span>Engine boundary, measured<small>JSON in, JSON out; what 0.1 measured.</small></a></li>
+    <li><a href="https://github.com/cablepull/topoyaki/blob/main/docs/adr/0010-labels-and-document-views.md"><span class="n">0010</span>Labels and document views<small>Text on a 2D canvas; lists in the DOM.</small></a></li>
   </ul>
   <p style="margin-top:14px">Diagrams are Mermaid and live beside each decision in
   <a href="https://github.com/cablepull/topoyaki/tree/main/docs/adr">docs/adr</a>.</p>
@@ -108,6 +136,7 @@
     Copyright &copy; 2026 Mehmet Yilmaz.
     <a href="https://github.com/cablepull/topoyaki/blob/main/LICENSE">PolyForm Noncommercial License 1.0.0</a>.
     Source: <a href="https://github.com/cablepull/topoyaki">github.com/cablepull/topoyaki</a>.
+    Example technique names from MITRE ATT&amp;CK and MITRE ATLAS; see the repository's third-party notices.
   </footer>
 </main>
 </body>

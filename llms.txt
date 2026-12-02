@@ -1,0 +1,15 @@
+# topoyaki
+
+> A system mapping and visualization front end for security data. It draws one JSON dataset and
+> shows where the sources that describe an environment disagree. It collects nothing.
+
+- [Guide for language models](https://github.com/cablepull/topoyaki/blob/main/docs/LLM-GUIDE.md): embed it, produce a dataset, read its exports
+- [Input contract](https://github.com/cablepull/topoyaki/blob/main/docs/INPUT-CONTRACT.md): the dataset format
+- [Schema](https://cablepull.github.io/topoyaki/dataset.schema.json)
+- [Ontology](https://github.com/cablepull/topoyaki/blob/main/docs/ONTOLOGY.md) and [vocabulary as JSON](https://cablepull.github.io/topoyaki/ontology.json)
+- [Interactions](https://github.com/cablepull/topoyaki/blob/main/docs/INTERACTIONS.md): how it works, in diagrams
+- [Decision records](https://github.com/cablepull/topoyaki/tree/main/docs/adr)
+- [Live examples](https://cablepull.github.io/topoyaki/app/)
+- CDN: https://cdn.jsdelivr.net/gh/cablepull/topoyaki@v0.1.0/dist/topoyaki.js
+
+License: PolyForm Noncommercial 1.0.0. Copyright (c) 2026 Mehmet Yilmaz.
