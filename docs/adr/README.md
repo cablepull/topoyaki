@@ -11,7 +11,6 @@ edited after it is accepted; a later decision supersedes it and says so.
 | [0003](0003-own-renderer-and-constrained-3d.md) | Own WebGL2 renderer, no runtime dependencies, constrained 3D | Accepted; built in release 0.1 | 2026-12-02 |
 | [0004](0004-dual-engine.md) | JavaScript engine as reference, optional WebAssembly build, one conformance suite | Accepted; built in release 0.1 | 2026-12-02 |
 | [0005](0005-distribution.md) | Single-file build, CDN releases, GitHub Pages for documentation and examples | Accepted; built in release 0.1 | 2026-12-02 |
-| [0006](0006-license-and-attribution.md) | PolyForm Noncommercial 1.0.0; attribution to Mehmet Yilmaz only | Accepted | 2026-12-02 |
 | [0007](0007-discrepancy-rules-as-built.md) | When an absence counts as a discrepancy | Accepted; release 0.1 | 2026-12-02 |
 | [0008](0008-corrections-export.md) | The corrections export, CSV and JSON | Accepted; release 0.1 | 2026-12-02 |
 | [0009](0009-engine-boundary-and-measured-speed.md) | The engine boundary is JSON, and what 0.1 measured | Accepted; release 0.1 | 2026-12-02 |
@@ -30,5 +29,7 @@ Diagrams for a decision that has not been built yet live beside it:
 The four files above are the diagrams drawn when the decisions were made, before any code. The
 tool as built in release 0.1 is drawn in [../INTERACTIONS.md](../INTERACTIONS.md). Where the two
 differ, INTERACTIONS.md is right and ADR 0007 to 0010 say why.
+
+There is no 0006. It was withdrawn; the numbers are not reused.
 
 The vocabulary is kept in [../ONTOLOGY.md](../ONTOLOGY.md) and updated with each change.

@@ -8,7 +8,7 @@
 
 The tool should not shy away from 3D where it provides value. The graph libraries considered
 either draw in 2D only (Cytoscape.js) or are built around free-floating 3D force layouts. Any
-library used must also allow the tool to be licensed under its own terms (ADR 0006).
+library used must also allow the tool to be licensed under its own terms.
 
 ## Decision
 
