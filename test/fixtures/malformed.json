@@ -1,0 +1,237 @@
+{
+ "topoyaki": "2",
+ "meta": {
+  "asOf": "yesterday",
+  "ephemeralSeconds": "x"
+ },
+ "feeds": [
+  {
+   "id": "a",
+   "class": "controlPlane"
+  },
+  {
+   "id": "a",
+   "class": "controlPlane"
+  },
+  {
+   "id": "bad id",
+   "class": "controlPlane"
+  },
+  {
+   "id": "b",
+   "class": "nope"
+  },
+  7,
+  {
+   "id": "c",
+   "class": "derivedAnalyzer",
+   "derivation": "derived",
+   "upstream": [
+    "zz",
+    3,
+    "a"
+   ]
+  },
+  {
+   "class": "eventStore"
+  }
+ ],
+ "boundaries": [
+  {
+   "id": "z1"
+  },
+  {
+   "id": "z1"
+  },
+  {
+   "id": "z2",
+   "parent": "missing"
+  },
+  null,
+  {
+   "id": ""
+  }
+ ],
+ "entities": [
+  {
+   "id": "e1",
+   "type": "host",
+   "boundary": "z1"
+  },
+  {
+   "id": "e1",
+   "type": "host"
+  },
+  {
+   "id": "e2",
+   "boundary": "nowhere",
+   "workload": "e2"
+  },
+  {
+   "id": "e3",
+   "type": "pod",
+   "workload": "ghost"
+  },
+  "x",
+  {
+   "id": "é"
+  }
+ ],
+ "relationships": [
+  {
+   "id": "r1",
+   "from": "e1",
+   "to": "e2",
+   "type": "calls"
+  },
+  {
+   "id": "e1",
+   "from": "e1",
+   "to": "e2"
+  },
+  {
+   "id": "r2",
+   "from": "e1",
+   "to": "nope"
+  },
+  {
+   "id": "r1",
+   "from": "e2",
+   "to": "e1"
+  },
+  {
+   "id": "r3",
+   "from": 5,
+   "to": "e1"
+  }
+ ],
+ "claims": [
+  5,
+  {
+   "subject": "nope",
+   "attribute": "x",
+   "value": 1,
+   "feed": "a",
+   "observedAt": "2026-12-01T12:00:00Z"
+  },
+  {
+   "subject": "e1",
+   "attribute": "x",
+   "value": 1,
+   "feed": "zz",
+   "observedAt": "2026-12-01T12:00:00Z"
+  },
+  {
+   "subject": "e1",
+   "attribute": "",
+   "value": 1,
+   "feed": "a",
+   "observedAt": "2026-12-01T12:00:00Z"
+  },
+  {
+   "subject": "e1",
+   "attribute": "x",
+   "value": null,
+   "feed": "a",
+   "observedAt": "2026-12-01T12:00:00Z"
+  },
+  {
+   "subject": "e1",
+   "attribute": "x",
+   "value": [
+    1
+   ],
+   "feed": "a",
+   "observedAt": "2026-12-01T12:00:00Z"
+  },
+  {
+   "subject": "e1",
+   "attribute": "x",
+   "value": 1,
+   "feed": "a",
+   "observedAt": "2026-13-01T00:00:00Z"
+  },
+  {
+   "subject": "e1",
+   "attribute": "x",
+   "value": 1,
+   "feed": "a",
+   "observedAt": "2026-12-01T10:00:00Z"
+  },
+  {
+   "subject": 7,
+   "attribute": "x",
+   "value": 1,
+   "feed": "a",
+   "observedAt": "2026-12-01T12:00:00Z"
+  }
+ ],
+ "adjudications": [
+  {
+   "subject": "nope",
+   "attribute": "x",
+   "value": 1,
+   "decidedAt": "2026-12-01T12:00:00Z"
+  },
+  {
+   "subject": "e1",
+   "value": 1,
+   "decidedAt": "2026-12-01T12:00:00Z"
+  },
+  {
+   "subject": "e1",
+   "attribute": "x",
+   "value": 2,
+   "decidedAt": "soon"
+  },
+  3
+ ],
+ "expectations": [
+  {
+   "type": "host",
+   "class": "nope"
+  },
+  {
+   "type": "host"
+  },
+  4,
+  {
+   "type": "host",
+   "feed": "zz"
+  }
+ ],
+ "flows": [
+  {
+   "id": "f",
+   "steps": [
+    {
+     "id": "s1",
+     "from": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s2",
+     "from": [
+      "s1",
+      "s2",
+      "zz",
+      4
+     ]
+    },
+    {
+     "id": "bad id"
+    },
+    9,
+    {
+     "id": "s3",
+     "from": "s1"
+    }
+   ]
+  },
+  {
+   "id": "g"
+  },
+  5
+ ]
+}

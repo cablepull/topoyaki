@@ -1,0 +1,17 @@
+{
+  "name": "topoyaki",
+  "version": "0.1.0",
+  "description": "System mapping and visualization front end for security data.",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Mehmet Yilmaz",
+  "homepage": "https://cablepull.github.io/topoyaki/",
+  "repository": "github:cablepull/topoyaki",
+  "scripts": {
+    "examples": "node examples/generate.mjs",
+    "wasm": "cd wasm && cargo build --release --target wasm32-unknown-unknown",
+    "build": "node build.mjs",
+    "test": "node test/conformance.mjs",
+    "test:update": "node test/conformance.mjs --update"
+  }
+}

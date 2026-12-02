@@ -1,0 +1,692 @@
+{
+ "topoyaki": "1",
+ "meta": {
+  "asOf": "2026-12-01T12:00:00Z",
+  "ephemeralSeconds": 3600
+ },
+ "authority": {
+  "colour": [
+   "declaredRecord",
+   "eventStore"
+  ],
+  "size": "not-a-list"
+ },
+ "feeds": [
+  {
+   "id": "cp",
+   "class": "controlPlane",
+   "refreshSeconds": 3600,
+   "mechanism": "api"
+  },
+  {
+   "id": "cp2",
+   "class": "controlPlane",
+   "refreshSeconds": 3600,
+   "mechanism": "api"
+  },
+  {
+   "id": "sens",
+   "class": "runtimeSensor",
+   "refreshSeconds": 600,
+   "mechanism": "agent"
+  },
+  {
+   "id": "sens2",
+   "class": "runtimeSensor",
+   "refreshSeconds": 600,
+   "mechanism": "agent"
+  },
+  {
+   "id": "an1",
+   "class": "derivedAnalyzer",
+   "derivation": "derived",
+   "upstream": [
+    "cp"
+   ],
+   "refreshSeconds": 86400
+  },
+  {
+   "id": "an2",
+   "class": "derivedAnalyzer",
+   "derivation": "derived",
+   "upstream": [
+    "an1",
+    "loop"
+   ],
+   "refreshSeconds": 86400
+  },
+  {
+   "id": "loop",
+   "class": "derivedAnalyzer",
+   "derivation": "derived",
+   "upstream": [
+    "an2"
+   ],
+   "refreshSeconds": 86400
+  },
+  {
+   "id": "reg",
+   "class": "declaredRecord",
+   "refreshSeconds": 864000
+  },
+  {
+   "id": "onreg",
+   "class": "derivedAnalyzer",
+   "derivation": "derived",
+   "upstream": [
+    "reg"
+   ]
+  },
+  {
+   "id": "logs",
+   "class": "eventStore"
+  },
+  {
+   "id": "human",
+   "class": "humanAdjudication"
+  },
+  {
+   "id": "ref",
+   "class": "referenceKnowledge"
+  },
+  {
+   "id": "toString",
+   "class": "identityAndAccess",
+   "refreshSeconds": 60
+  }
+ ],
+ "boundaries": [
+  {
+   "id": "outer"
+  },
+  {
+   "id": "inner",
+   "parent": "outer"
+  },
+  {
+   "id": "other"
+  },
+  {
+   "id": "constructor",
+   "parent": "inner"
+  }
+ ],
+ "entities": [
+  {
+   "id": "n1",
+   "type": "host",
+   "name": "Ünïcode ✓ 𝄞",
+   "boundary": "inner"
+  },
+  {
+   "id": "n2",
+   "type": "host",
+   "boundary": "other",
+   "c4": "context",
+   "layer": "identity"
+  },
+  {
+   "id": "n3",
+   "type": "database",
+   "boundary": "constructor"
+  },
+  {
+   "id": "w",
+   "type": "deployment",
+   "boundary": "inner"
+  },
+  {
+   "id": "i1",
+   "type": "pod",
+   "boundary": "inner",
+   "workload": "w"
+  },
+  {
+   "id": "i2",
+   "type": "pod",
+   "boundary": "other",
+   "workload": "w"
+  },
+  {
+   "id": "i3",
+   "type": "pod",
+   "workload": "w"
+  },
+  {
+   "id": "short",
+   "type": "vm"
+  },
+  {
+   "id": "hasOwnProperty",
+   "type": "role"
+  },
+  {
+   "id": "only-declared",
+   "type": "host",
+   "boundary": "outer"
+  },
+  {
+   "id": "only-derived-from-declared",
+   "type": "host"
+  },
+  {
+   "id": "lonely",
+   "type": "thing"
+  },
+  {
+   "id": "10",
+   "type": "host"
+  },
+  {
+   "id": "9",
+   "type": "host"
+  }
+ ],
+ "relationships": [
+  {
+   "id": "a",
+   "from": "n1",
+   "to": "n2",
+   "type": "calls"
+  },
+  {
+   "id": "b",
+   "from": "n2",
+   "to": "n3",
+   "type": "calls"
+  },
+  {
+   "id": "c",
+   "from": "n3",
+   "to": "n1",
+   "type": "reads"
+  },
+  {
+   "id": "d",
+   "from": "w",
+   "to": "n3",
+   "type": "reads"
+  },
+  {
+   "id": "e",
+   "from": "i1",
+   "to": "i2",
+   "type": "calls"
+  },
+  {
+   "id": "self",
+   "from": "n1",
+   "to": "n1",
+   "type": "calls"
+  }
+ ],
+ "claims": [
+  {
+   "subject": "n1",
+   "attribute": "colour",
+   "value": "red",
+   "feed": "cp",
+   "observedAt": "2026-12-01T11:30:00Z"
+  },
+  {
+   "subject": "n1",
+   "attribute": "colour",
+   "value": "blue",
+   "feed": "reg",
+   "observedAt": "2026-11-01T00:00:00Z"
+  },
+  {
+   "subject": "n1",
+   "attribute": "colour",
+   "value": "red",
+   "feed": "an1",
+   "observedAt": "2026-12-01T01:00:00Z"
+  },
+  {
+   "subject": "n1",
+   "attribute": "colour",
+   "value": "red",
+   "feed": "an2",
+   "observedAt": "2026-12-01T01:00:00Z"
+  },
+  {
+   "subject": "n1",
+   "attribute": "colour",
+   "value": "Red",
+   "feed": "logs",
+   "observedAt": "2026-12-01T11:59:59Z"
+  },
+  {
+   "subject": "n1",
+   "attribute": "size",
+   "value": 3,
+   "feed": "cp",
+   "observedAt": "2026-12-01T11:30:00Z"
+  },
+  {
+   "subject": "n1",
+   "attribute": "size",
+   "value": 3.0,
+   "feed": "sens",
+   "observedAt": "2026-12-01T11:55:00Z"
+  },
+  {
+   "subject": "n1",
+   "attribute": "size",
+   "value": "3",
+   "feed": "sens2",
+   "observedAt": "2026-12-01T11:55:00Z"
+  },
+  {
+   "subject": "n1",
+   "attribute": "size",
+   "value": true,
+   "feed": "reg",
+   "observedAt": "2026-11-01T00:00:00Z"
+  },
+  {
+   "subject": "n1",
+   "attribute": "size",
+   "value": 0.1,
+   "feed": "logs",
+   "observedAt": "2026-12-01T11:00:00Z"
+  },
+  {
+   "subject": "n1",
+   "attribute": "size",
+   "value": -2.5e-07,
+   "feed": "an1",
+   "observedAt": "2026-12-01T11:00:00Z"
+  },
+  {
+   "subject": "n1",
+   "attribute": "osVersion",
+   "value": "a",
+   "feed": "cp",
+   "observedAt": "2026-12-01T11:30:00Z"
+  },
+  {
+   "subject": "n1",
+   "attribute": "osVersion",
+   "value": "b",
+   "feed": "sens",
+   "observedAt": "2026-12-01T09:00:00Z"
+  },
+  {
+   "subject": "n1",
+   "attribute": "owner",
+   "value": "x",
+   "feed": "cp",
+   "observedAt": "2026-12-01T11:30:00Z"
+  },
+  {
+   "subject": "n1",
+   "attribute": "owner",
+   "value": "y",
+   "feed": "reg",
+   "observedAt": "2026-11-01T00:00:00Z"
+  },
+  {
+   "subject": "n1",
+   "attribute": "agree",
+   "value": "same",
+   "feed": "sens",
+   "observedAt": "2026-12-01T11:55:00Z"
+  },
+  {
+   "subject": "n1",
+   "attribute": "agree",
+   "value": "same",
+   "feed": "sens2",
+   "observedAt": "2026-12-01T11:55:00Z"
+  },
+  {
+   "subject": "n1",
+   "attribute": "agree",
+   "value": "same",
+   "feed": "cp",
+   "observedAt": "2026-12-01T11:55:00Z"
+  },
+  {
+   "subject": "n1",
+   "attribute": "agree",
+   "value": "same",
+   "feed": "cp2",
+   "observedAt": "2026-12-01T11:55:00Z"
+  },
+  {
+   "subject": "n1",
+   "attribute": "agree",
+   "value": "same",
+   "feed": "logs",
+   "observedAt": "2026-12-01T11:55:00Z"
+  },
+  {
+   "subject": "n1",
+   "attribute": "twice",
+   "value": "old",
+   "feed": "cp",
+   "observedAt": "2026-12-01T10:00:00Z"
+  },
+  {
+   "subject": "n1",
+   "attribute": "twice",
+   "value": "new",
+   "feed": "cp",
+   "observedAt": "2026-12-01T11:00:00Z"
+  },
+  {
+   "subject": "n1",
+   "attribute": "twice",
+   "value": "same-second-later",
+   "feed": "cp",
+   "observedAt": "2026-12-01T11:00:00Z"
+  },
+  {
+   "subject": "n1",
+   "attribute": "tie",
+   "value": "é",
+   "feed": "cp",
+   "observedAt": "2026-12-01T11:00:00Z"
+  },
+  {
+   "subject": "n1",
+   "attribute": "tie",
+   "value": "z",
+   "feed": "cp2",
+   "observedAt": "2026-12-01T11:00:00Z"
+  },
+  {
+   "subject": "n1",
+   "attribute": "tie",
+   "value": "𝄞",
+   "feed": "toString",
+   "observedAt": "2026-12-01T11:59:30Z"
+  },
+  {
+   "subject": "n1",
+   "attribute": "tie",
+   "value": "￿",
+   "feed": "logs",
+   "observedAt": "2026-12-01T11:00:00Z"
+  },
+  {
+   "subject": "n2",
+   "attribute": "exists",
+   "value": true,
+   "feed": "reg",
+   "observedAt": "2026-11-30T00:00:00Z"
+  },
+  {
+   "subject": "n2",
+   "attribute": "exists",
+   "value": true,
+   "feed": "sens",
+   "observedAt": "2026-12-01T08:00:00Z"
+  },
+  {
+   "subject": "n3",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cp",
+   "observedAt": "2026-12-01T11:59:00Z"
+  },
+  {
+   "subject": "i1",
+   "attribute": "validFrom",
+   "value": "2026-12-01T10:00:00Z",
+   "feed": "cp",
+   "observedAt": "2026-12-01T11:59:00Z"
+  },
+  {
+   "subject": "i2",
+   "attribute": "validFrom",
+   "value": "2026-11-30T10:00:00Z",
+   "feed": "cp",
+   "observedAt": "2026-11-30T11:00:00Z"
+  },
+  {
+   "subject": "i2",
+   "attribute": "validTo",
+   "value": "2026-11-30T10:20:00Z",
+   "feed": "cp",
+   "observedAt": "2026-11-30T11:00:00Z"
+  },
+  {
+   "subject": "i3",
+   "attribute": "validTo",
+   "value": "2027-01-01T00:00:00Z",
+   "feed": "cp",
+   "observedAt": "2026-12-01T11:59:00Z"
+  },
+  {
+   "subject": "short",
+   "attribute": "validFrom",
+   "value": "2026-12-01T11:00:00Z",
+   "feed": "cp",
+   "observedAt": "2026-12-01T11:59:00Z"
+  },
+  {
+   "subject": "short",
+   "attribute": "validTo",
+   "value": "2026-12-01T11:30:00Z",
+   "feed": "cp",
+   "observedAt": "2026-12-01T11:59:00Z"
+  },
+  {
+   "subject": "short",
+   "attribute": "lifecycle",
+   "value": "serverless",
+   "feed": "cp",
+   "observedAt": "2026-12-01T11:59:00Z"
+  },
+  {
+   "subject": "w",
+   "attribute": "lifecycle",
+   "value": "not-a-lifecycle",
+   "feed": "cp",
+   "observedAt": "2026-12-01T11:59:00Z"
+  },
+  {
+   "subject": "w",
+   "attribute": "exists",
+   "value": true,
+   "feed": "reg",
+   "observedAt": "2026-12-01T00:00:00Z"
+  },
+  {
+   "subject": "only-declared",
+   "attribute": "owner",
+   "value": "q",
+   "feed": "reg",
+   "observedAt": "2026-01-01T00:00:00Z"
+  },
+  {
+   "subject": "only-derived-from-declared",
+   "attribute": "risk",
+   "value": 9,
+   "feed": "onreg",
+   "observedAt": "2026-12-01T00:00:00Z"
+  },
+  {
+   "subject": "only-derived-from-declared",
+   "attribute": "exists",
+   "value": true,
+   "feed": "reg",
+   "observedAt": "2026-12-01T00:00:00Z"
+  },
+  {
+   "subject": "hasOwnProperty",
+   "attribute": "valueOf",
+   "value": "x",
+   "feed": "toString",
+   "observedAt": "2026-12-01T11:59:30Z"
+  },
+  {
+   "subject": "10",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cp",
+   "observedAt": "2026-12-01T11:59:00Z"
+  },
+  {
+   "subject": "9",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cp",
+   "observedAt": "2020-02-29T23:59:59Z"
+  },
+  {
+   "subject": "a",
+   "attribute": "port",
+   "value": 443,
+   "feed": "logs",
+   "observedAt": "2026-12-01T11:59:00Z"
+  },
+  {
+   "subject": "a",
+   "attribute": "port",
+   "value": 8443,
+   "feed": "reg",
+   "observedAt": "2026-12-01T00:00:00Z"
+  },
+  {
+   "subject": "b",
+   "attribute": "exists",
+   "value": true,
+   "feed": "reg",
+   "observedAt": "2026-12-01T00:00:00Z"
+  },
+  {
+   "subject": "e",
+   "attribute": "exists",
+   "value": true,
+   "feed": "sens",
+   "observedAt": "2026-12-01T11:59:00Z"
+  }
+ ],
+ "adjudications": [
+  {
+   "subject": "n1",
+   "attribute": "colour",
+   "value": "green",
+   "author": "me",
+   "decidedAt": "2026-11-30T00:00:00Z"
+  },
+  {
+   "subject": "n1",
+   "attribute": "colour",
+   "value": "teal",
+   "author": "me",
+   "decidedAt": "2026-11-30T00:00:00Z"
+  },
+  {
+   "subject": "n1",
+   "attribute": "colour",
+   "value": "older",
+   "author": "me",
+   "decidedAt": "2026-11-29T00:00:00Z"
+  },
+  {
+   "subject": "n2",
+   "attribute": "note",
+   "value": "added by hand",
+   "decidedAt": "2026-11-30T00:00:00Z"
+  },
+  {
+   "subject": "n2",
+   "attribute": "note",
+   "value": "added again",
+   "decidedAt": "2026-11-30T00:00:01Z"
+  },
+  {
+   "subject": "a",
+   "attribute": "port",
+   "value": 443,
+   "decidedAt": "2026-11-30T00:00:00Z"
+  }
+ ],
+ "expectations": [
+  {
+   "type": "host",
+   "class": "runtimeSensor"
+  },
+  {
+   "type": "host",
+   "feed": "cp"
+  },
+  {
+   "type": "pod",
+   "class": "declaredRecord"
+  },
+  {
+   "type": "database",
+   "feed": "sens"
+  }
+ ],
+ "flows": [
+  {
+   "id": "diamond",
+   "steps": [
+    {
+     "id": "s1",
+     "entity": "n1",
+     "technique": "T1",
+     "tactic": "t"
+    },
+    {
+     "id": "s2",
+     "from": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "from": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s4",
+     "from": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "id": "s0"
+    },
+    {
+     "id": "s5",
+     "from": [
+      "s4",
+      "s0"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cycle",
+   "steps": [
+    {
+     "id": "a",
+     "from": [
+      "c"
+     ]
+    },
+    {
+     "id": "b",
+     "from": [
+      "a"
+     ]
+    },
+    {
+     "id": "c",
+     "from": [
+      "b"
+     ]
+    }
+   ]
+  }
+ ]
+}

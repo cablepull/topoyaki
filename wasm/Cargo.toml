@@ -1,0 +1,16 @@
+[package]
+name = "topoyaki-engine"
+version = "0.1.0"
+edition = "2021"
+license = "LicenseRef-PolyForm-Noncommercial-1.0.0"
+authors = ["Mehmet Yilmaz"]
+description = "Topoyaki engine, WebAssembly build. Must match src/engine.js."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+panic = "abort"
+strip = true

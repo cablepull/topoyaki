@@ -1,0 +1,529 @@
+{
+ "enterprise": {
+  "framework": "MITRE ATT&CK Enterprise",
+  "version": "20.1",
+  "tactics": [
+   {
+    "id": "reconnaissance",
+    "name": "Reconnaissance"
+   },
+   {
+    "id": "resource-development",
+    "name": "Resource Development"
+   },
+   {
+    "id": "initial-access",
+    "name": "Initial Access"
+   },
+   {
+    "id": "execution",
+    "name": "Execution"
+   },
+   {
+    "id": "persistence",
+    "name": "Persistence"
+   },
+   {
+    "id": "privilege-escalation",
+    "name": "Privilege Escalation"
+   },
+   {
+    "id": "stealth",
+    "name": "Stealth"
+   },
+   {
+    "id": "defense-impairment",
+    "name": "Defense Impairment"
+   },
+   {
+    "id": "credential-access",
+    "name": "Credential Access"
+   },
+   {
+    "id": "discovery",
+    "name": "Discovery"
+   },
+   {
+    "id": "lateral-movement",
+    "name": "Lateral Movement"
+   },
+   {
+    "id": "collection",
+    "name": "Collection"
+   },
+   {
+    "id": "command-and-control",
+    "name": "Command and Control"
+   },
+   {
+    "id": "exfiltration",
+    "name": "Exfiltration"
+   },
+   {
+    "id": "impact",
+    "name": "Impact"
+   }
+  ],
+  "techniques": {
+   "T1003.001": {
+    "name": "LSASS Memory",
+    "tactics": [
+     "credential-access"
+    ]
+   },
+   "T1003.006": {
+    "name": "DCSync",
+    "tactics": [
+     "credential-access"
+    ]
+   },
+   "T1018": {
+    "name": "Remote System Discovery",
+    "tactics": [
+     "discovery"
+    ]
+   },
+   "T1021.001": {
+    "name": "Remote Desktop Protocol",
+    "tactics": [
+     "lateral-movement"
+    ]
+   },
+   "T1021.002": {
+    "name": "SMB/Windows Admin Shares",
+    "tactics": [
+     "lateral-movement"
+    ]
+   },
+   "T1041": {
+    "name": "Exfiltration Over C2 Channel",
+    "tactics": [
+     "exfiltration"
+    ]
+   },
+   "T1046": {
+    "name": "Network Service Discovery",
+    "tactics": [
+     "discovery"
+    ]
+   },
+   "T1047": {
+    "name": "Windows Management Instrumentation",
+    "tactics": [
+     "execution"
+    ]
+   },
+   "T1053.005": {
+    "name": "Scheduled Task",
+    "tactics": [
+     "execution",
+     "persistence",
+     "privilege-escalation"
+    ]
+   },
+   "T1059": {
+    "name": "Command and Scripting Interpreter",
+    "tactics": [
+     "execution"
+    ]
+   },
+   "T1071.001": {
+    "name": "Web Protocols",
+    "tactics": [
+     "command-and-control"
+    ]
+   },
+   "T1078.004": {
+    "name": "Cloud Accounts",
+    "tactics": [
+     "stealth",
+     "persistence",
+     "privilege-escalation",
+     "initial-access"
+    ]
+   },
+   "T1087.002": {
+    "name": "Domain Account",
+    "tactics": [
+     "discovery"
+    ]
+   },
+   "T1133": {
+    "name": "External Remote Services",
+    "tactics": [
+     "persistence",
+     "initial-access"
+    ]
+   },
+   "T1190": {
+    "name": "Exploit Public-Facing Application",
+    "tactics": [
+     "initial-access"
+    ]
+   },
+   "T1204.002": {
+    "name": "Malicious File",
+    "tactics": [
+     "execution"
+    ]
+   },
+   "T1486": {
+    "name": "Data Encrypted for Impact",
+    "tactics": [
+     "impact"
+    ]
+   },
+   "T1490": {
+    "name": "Inhibit System Recovery",
+    "tactics": [
+     "impact"
+    ]
+   },
+   "T1528": {
+    "name": "Steal Application Access Token",
+    "tactics": [
+     "credential-access"
+    ]
+   },
+   "T1530": {
+    "name": "Data from Cloud Storage",
+    "tactics": [
+     "collection"
+    ]
+   },
+   "T1537": {
+    "name": "Transfer Data to Cloud Account",
+    "tactics": [
+     "exfiltration"
+    ]
+   },
+   "T1548.005": {
+    "name": "Temporary Elevated Cloud Access",
+    "tactics": [
+     "privilege-escalation"
+    ]
+   },
+   "T1552.001": {
+    "name": "Credentials In Files",
+    "tactics": [
+     "credential-access"
+    ]
+   },
+   "T1552.007": {
+    "name": "Container API",
+    "tactics": [
+     "credential-access"
+    ]
+   },
+   "T1558.003": {
+    "name": "Kerberoasting",
+    "tactics": [
+     "credential-access"
+    ]
+   },
+   "T1566.001": {
+    "name": "Spearphishing Attachment",
+    "tactics": [
+     "initial-access"
+    ]
+   },
+   "T1580": {
+    "name": "Cloud Infrastructure Discovery",
+    "tactics": [
+     "discovery"
+    ]
+   },
+   "T1610": {
+    "name": "Deploy Container",
+    "tactics": [
+     "execution"
+    ]
+   },
+   "T1611": {
+    "name": "Escape to Host",
+    "tactics": [
+     "privilege-escalation"
+    ]
+   },
+   "T1613": {
+    "name": "Container and Resource Discovery",
+    "tactics": [
+     "discovery"
+    ]
+   },
+   "T1619": {
+    "name": "Cloud Storage Object Discovery",
+    "tactics": [
+     "discovery"
+    ]
+   }
+  },
+  "notice": "\u00a9 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation."
+ },
+ "ics": {
+  "framework": "MITRE ATT&CK for ICS",
+  "version": "20.1",
+  "tactics": [
+   {
+    "id": "initial-access",
+    "name": "Initial Access"
+   },
+   {
+    "id": "execution",
+    "name": "Execution"
+   },
+   {
+    "id": "persistence",
+    "name": "Persistence"
+   },
+   {
+    "id": "privilege-escalation",
+    "name": "Privilege Escalation"
+   },
+   {
+    "id": "evasion",
+    "name": "Evasion"
+   },
+   {
+    "id": "discovery",
+    "name": "Discovery"
+   },
+   {
+    "id": "lateral-movement",
+    "name": "Lateral Movement"
+   },
+   {
+    "id": "collection",
+    "name": "Collection"
+   },
+   {
+    "id": "command-and-control",
+    "name": "Command and Control"
+   },
+   {
+    "id": "inhibit-response-function",
+    "name": "Inhibit Response Function"
+   },
+   {
+    "id": "impair-process-control",
+    "name": "Impair Process Control"
+   },
+   {
+    "id": "impact",
+    "name": "Impact"
+   }
+  ],
+  "techniques": {
+   "T0816": {
+    "name": "Device Restart/Shutdown",
+    "tactics": [
+     "inhibit-response-function"
+    ]
+   },
+   "T0822": {
+    "name": "External Remote Services",
+    "tactics": [
+     "initial-access"
+    ]
+   },
+   "T0831": {
+    "name": "Manipulation of Control",
+    "tactics": [
+     "impact"
+    ]
+   },
+   "T0836": {
+    "name": "Modify Parameter",
+    "tactics": [
+     "impair-process-control"
+    ]
+   },
+   "T0843": {
+    "name": "Program Download",
+    "tactics": [
+     "lateral-movement"
+    ]
+   },
+   "T0846": {
+    "name": "Remote System Discovery",
+    "tactics": [
+     "discovery"
+    ]
+   },
+   "T0859": {
+    "name": "Valid Accounts",
+    "tactics": [
+     "persistence",
+     "lateral-movement"
+    ]
+   },
+   "T0866": {
+    "name": "Exploitation of Remote Services",
+    "tactics": [
+     "initial-access",
+     "lateral-movement"
+    ]
+   },
+   "T0869": {
+    "name": "Standard Application Layer Protocol",
+    "tactics": [
+     "command-and-control"
+    ]
+   },
+   "T0878": {
+    "name": "Alarm Suppression",
+    "tactics": [
+     "inhibit-response-function"
+    ]
+   },
+   "T0886": {
+    "name": "Remote Services",
+    "tactics": [
+     "initial-access",
+     "lateral-movement"
+    ]
+   },
+   "T0888": {
+    "name": "Remote System Information Discovery",
+    "tactics": [
+     "discovery"
+    ]
+   }
+  },
+  "notice": "\u00a9 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation."
+ },
+ "atlas": {
+  "framework": "MITRE ATLAS",
+  "version": "5.6.0",
+  "tactics": [
+   {
+    "id": "reconnaissance",
+    "name": "Reconnaissance"
+   },
+   {
+    "id": "resource-development",
+    "name": "Resource Development"
+   },
+   {
+    "id": "initial-access",
+    "name": "Initial Access"
+   },
+   {
+    "id": "ai-model-access",
+    "name": "AI Model Access"
+   },
+   {
+    "id": "execution",
+    "name": "Execution"
+   },
+   {
+    "id": "persistence",
+    "name": "Persistence"
+   },
+   {
+    "id": "privilege-escalation",
+    "name": "Privilege Escalation"
+   },
+   {
+    "id": "defense-evasion",
+    "name": "Defense Evasion"
+   },
+   {
+    "id": "credential-access",
+    "name": "Credential Access"
+   },
+   {
+    "id": "discovery",
+    "name": "Discovery"
+   },
+   {
+    "id": "lateral-movement",
+    "name": "Lateral Movement"
+   },
+   {
+    "id": "collection",
+    "name": "Collection"
+   },
+   {
+    "id": "ai-attack-staging",
+    "name": "AI Attack Staging"
+   },
+   {
+    "id": "command-and-control",
+    "name": "Command and Control"
+   },
+   {
+    "id": "exfiltration",
+    "name": "Exfiltration"
+   },
+   {
+    "id": "impact",
+    "name": "Impact"
+   }
+  ],
+  "techniques": {
+   "AML.T0010": {
+    "name": "AI Supply Chain Compromise",
+    "tactics": [
+     "initial-access"
+    ]
+   },
+   "AML.T0051": {
+    "name": "LLM Prompt Injection",
+    "tactics": [
+     "execution"
+    ]
+   },
+   "AML.T0053": {
+    "name": "AI Agent Tool Invocation",
+    "tactics": [
+     "execution",
+     "privilege-escalation"
+    ]
+   },
+   "AML.T0055": {
+    "name": "Unsecured Credentials",
+    "tactics": [
+     "credential-access"
+    ]
+   },
+   "AML.T0056": {
+    "name": "Extract LLM System Prompt",
+    "tactics": [
+     "exfiltration"
+    ]
+   },
+   "AML.T0057": {
+    "name": "LLM Data Leakage",
+    "tactics": [
+     "exfiltration"
+    ]
+   },
+   "AML.T0066": {
+    "name": "Retrieval Content Crafting",
+    "tactics": [
+     "resource-development"
+    ]
+   },
+   "AML.T0070": {
+    "name": "RAG Poisoning",
+    "tactics": [
+     "persistence"
+    ]
+   },
+   "AML.T0080": {
+    "name": "AI Agent Context Poisoning",
+    "tactics": [
+     "persistence"
+    ]
+   },
+   "AML.T0086": {
+    "name": "Exfiltration via AI Agent Tool Invocation",
+    "tactics": [
+     "exfiltration"
+    ]
+   }
+  },
+  "notice": "MITRE ATLAS data, Copyright 2021-2026 MITRE, licensed under the Apache License, Version 2.0."
+ }
+}

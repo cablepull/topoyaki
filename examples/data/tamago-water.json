@@ -1,0 +1,2873 @@
+{
+ "topoyaki": "1",
+ "meta": {
+  "id": "tamago-water",
+  "title": "Tamago Water: treatment plant",
+  "description": "A municipal water treatment plant. The asset register is a spreadsheet updated twice a year; a passive monitor sees what is on the wire. A vendor connection reaches further than the drawings say.",
+  "asOf": "2026-12-01T12:00:00Z",
+  "ephemeralSeconds": 86400,
+  "disclaimer": "This environment is contrived. Any similarity to real companies is coincidental. Similarities to how real environments drift and how real intrusions unfold are intended."
+ },
+ "feeds": [
+  {
+   "id": "ot-monitor",
+   "name": "Passive network monitor",
+   "class": "runtimeSensor",
+   "derivation": "direct",
+   "upstream": [],
+   "mechanism": "span-port",
+   "refreshSeconds": 600
+  },
+  {
+   "id": "plc-config",
+   "name": "Controller project files",
+   "class": "controlPlane",
+   "derivation": "direct",
+   "upstream": [],
+   "mechanism": "engineering-tool",
+   "refreshSeconds": 604800
+  },
+  {
+   "id": "fw-config",
+   "name": "Firewall running configuration",
+   "class": "controlPlane",
+   "derivation": "direct",
+   "upstream": [],
+   "mechanism": "device-export",
+   "refreshSeconds": 86400
+  },
+  {
+   "id": "remote-gw",
+   "name": "Remote access gateway log",
+   "class": "identityAndAccess",
+   "derivation": "direct",
+   "upstream": [],
+   "mechanism": "gateway-log",
+   "refreshSeconds": 3600
+  },
+  {
+   "id": "historian",
+   "name": "Process historian",
+   "class": "eventStore",
+   "derivation": "direct",
+   "upstream": [],
+   "mechanism": "tag-collection",
+   "refreshSeconds": 300
+  },
+  {
+   "id": "it-edr",
+   "name": "Endpoint sensor",
+   "class": "runtimeSensor",
+   "derivation": "direct",
+   "upstream": [],
+   "mechanism": "endpoint-agent",
+   "refreshSeconds": 900
+  },
+  {
+   "id": "advisories",
+   "name": "Advisory matcher",
+   "class": "derivedAnalyzer",
+   "derivation": "derived",
+   "upstream": [
+    "register"
+   ],
+   "mechanism": "register-match",
+   "refreshSeconds": 604800
+  },
+  {
+   "id": "register",
+   "name": "Asset register",
+   "class": "declaredRecord",
+   "derivation": "direct",
+   "upstream": [],
+   "mechanism": "spreadsheet",
+   "refreshSeconds": 15552000
+  },
+  {
+   "id": "drawings",
+   "name": "Network drawings",
+   "class": "declaredRecord",
+   "derivation": "direct",
+   "upstream": [],
+   "mechanism": "document",
+   "refreshSeconds": 31536000
+  }
+ ],
+ "boundaries": [
+  {
+   "id": "vendor",
+   "name": "Vendor support",
+   "kind": "external"
+  },
+  {
+   "id": "it",
+   "name": "Level 4: business network",
+   "kind": "network"
+  },
+  {
+   "id": "otdmz",
+   "name": "Level 3.5: plant perimeter",
+   "kind": "network"
+  },
+  {
+   "id": "ops",
+   "name": "Level 3: operations",
+   "kind": "network"
+  },
+  {
+   "id": "control",
+   "name": "Level 2: supervisory control",
+   "parent": "ops",
+   "kind": "segment"
+  },
+  {
+   "id": "field",
+   "name": "Level 1: controllers",
+   "parent": "control",
+   "kind": "segment"
+  },
+  {
+   "id": "intake",
+   "name": "Intake and pumping",
+   "parent": "field",
+   "kind": "cell"
+  },
+  {
+   "id": "dosing",
+   "name": "Chemical dosing",
+   "parent": "field",
+   "kind": "cell"
+  },
+  {
+   "id": "filtration",
+   "name": "Filtration",
+   "parent": "field",
+   "kind": "cell"
+  },
+  {
+   "id": "sis",
+   "name": "Safety system",
+   "parent": "control",
+   "kind": "safety"
+  }
+ ],
+ "entities": [
+  {
+   "id": "svc:water",
+   "type": "businessService",
+   "name": "Drinking water supply",
+   "boundary": "ops",
+   "c4": "context"
+  },
+  {
+   "id": "actor:operator",
+   "type": "actor",
+   "name": "Control room operators",
+   "boundary": "control",
+   "c4": "context"
+  },
+  {
+   "id": "ext:vendor",
+   "type": "externalSystem",
+   "name": "Controller vendor support",
+   "boundary": "vendor",
+   "c4": "context"
+  },
+  {
+   "id": "wks:billing",
+   "type": "workstation",
+   "name": "Billing workstation",
+   "boundary": "it",
+   "c4": "deployment"
+  },
+  {
+   "id": "srv:it-files",
+   "type": "server",
+   "name": "Office file server",
+   "boundary": "it",
+   "c4": "deployment"
+  },
+  {
+   "id": "fw:plant",
+   "type": "firewall",
+   "name": "Plant firewall",
+   "boundary": "otdmz",
+   "c4": "container"
+  },
+  {
+   "id": "gw:remote",
+   "type": "gateway",
+   "name": "Remote access gateway",
+   "boundary": "otdmz",
+   "c4": "container"
+  },
+  {
+   "id": "srv:patch",
+   "type": "server",
+   "name": "Patch relay",
+   "boundary": "otdmz",
+   "c4": "deployment"
+  },
+  {
+   "id": "srv:scada",
+   "type": "server",
+   "name": "SCADA server",
+   "boundary": "ops",
+   "c4": "deployment"
+  },
+  {
+   "id": "srv:historian",
+   "type": "historian",
+   "name": "Process historian",
+   "boundary": "ops",
+   "c4": "deployment"
+  },
+  {
+   "id": "wks:eng",
+   "type": "workstation",
+   "name": "Engineering workstation",
+   "boundary": "ops",
+   "c4": "deployment"
+  },
+  {
+   "id": "srv:opc",
+   "type": "server",
+   "name": "Data exchange server",
+   "boundary": "ops",
+   "c4": "deployment"
+  },
+  {
+   "id": "hmi:1",
+   "type": "hmi",
+   "name": "Operator station 1",
+   "boundary": "control",
+   "c4": "deployment"
+  },
+  {
+   "id": "hmi:2",
+   "type": "hmi",
+   "name": "Operator station 2",
+   "boundary": "control",
+   "c4": "deployment"
+  },
+  {
+   "id": "hmi:3",
+   "type": "hmi",
+   "name": "Operator station 3",
+   "boundary": "control",
+   "c4": "deployment"
+  },
+  {
+   "id": "plc:intake-1",
+   "type": "plc",
+   "name": "Raw water pumps controller 1",
+   "boundary": "intake",
+   "c4": "deployment"
+  },
+  {
+   "id": "io:intake-1-1",
+   "type": "device",
+   "name": "Raw water pumps pump 1.1",
+   "boundary": "intake",
+   "c4": "deployment"
+  },
+  {
+   "id": "io:intake-1-2",
+   "type": "device",
+   "name": "Raw water pumps pump 1.2",
+   "boundary": "intake",
+   "c4": "deployment"
+  },
+  {
+   "id": "plc:intake-2",
+   "type": "plc",
+   "name": "Raw water pumps controller 2",
+   "boundary": "intake",
+   "c4": "deployment"
+  },
+  {
+   "id": "io:intake-2-1",
+   "type": "device",
+   "name": "Raw water pumps pump 2.1",
+   "boundary": "intake",
+   "c4": "deployment"
+  },
+  {
+   "id": "io:intake-2-2",
+   "type": "device",
+   "name": "Raw water pumps pump 2.2",
+   "boundary": "intake",
+   "c4": "deployment"
+  },
+  {
+   "id": "plc:dosing-1",
+   "type": "plc",
+   "name": "Chlorine dosing controller 1",
+   "boundary": "dosing",
+   "c4": "deployment"
+  },
+  {
+   "id": "io:dosing-1-1",
+   "type": "device",
+   "name": "Chlorine dosing dosing-pump 1.1",
+   "boundary": "dosing",
+   "c4": "deployment"
+  },
+  {
+   "id": "io:dosing-1-2",
+   "type": "device",
+   "name": "Chlorine dosing analyzer 1.2",
+   "boundary": "dosing",
+   "c4": "deployment"
+  },
+  {
+   "id": "plc:dosing-2",
+   "type": "plc",
+   "name": "Chlorine dosing controller 2",
+   "boundary": "dosing",
+   "c4": "deployment"
+  },
+  {
+   "id": "io:dosing-2-1",
+   "type": "device",
+   "name": "Chlorine dosing dosing-pump 2.1",
+   "boundary": "dosing",
+   "c4": "deployment"
+  },
+  {
+   "id": "io:dosing-2-2",
+   "type": "device",
+   "name": "Chlorine dosing analyzer 2.2",
+   "boundary": "dosing",
+   "c4": "deployment"
+  },
+  {
+   "id": "plc:filtration-1",
+   "type": "plc",
+   "name": "Filter beds controller 1",
+   "boundary": "filtration",
+   "c4": "deployment"
+  },
+  {
+   "id": "io:filtration-1-1",
+   "type": "device",
+   "name": "Filter beds valve 1.1",
+   "boundary": "filtration",
+   "c4": "deployment"
+  },
+  {
+   "id": "io:filtration-1-2",
+   "type": "device",
+   "name": "Filter beds valve 1.2",
+   "boundary": "filtration",
+   "c4": "deployment"
+  },
+  {
+   "id": "plc:filtration-2",
+   "type": "plc",
+   "name": "Filter beds controller 2",
+   "boundary": "filtration",
+   "c4": "deployment"
+  },
+  {
+   "id": "io:filtration-2-1",
+   "type": "device",
+   "name": "Filter beds valve 2.1",
+   "boundary": "filtration",
+   "c4": "deployment"
+  },
+  {
+   "id": "io:filtration-2-2",
+   "type": "device",
+   "name": "Filter beds valve 2.2",
+   "boundary": "filtration",
+   "c4": "deployment"
+  },
+  {
+   "id": "plc:filtration-3",
+   "type": "plc",
+   "name": "Filter beds controller 3",
+   "boundary": "filtration",
+   "c4": "deployment"
+  },
+  {
+   "id": "io:filtration-3-1",
+   "type": "device",
+   "name": "Filter beds valve 3.1",
+   "boundary": "filtration",
+   "c4": "deployment"
+  },
+  {
+   "id": "io:filtration-3-2",
+   "type": "device",
+   "name": "Filter beds valve 3.2",
+   "boundary": "filtration",
+   "c4": "deployment"
+  },
+  {
+   "id": "plc:old-filter",
+   "type": "plc",
+   "name": "Filter bed controller 4 (retired)",
+   "boundary": "filtration",
+   "c4": "deployment"
+  },
+  {
+   "id": "dev:modem",
+   "type": "device",
+   "name": "Cellular modem",
+   "boundary": "dosing",
+   "c4": "deployment"
+  },
+  {
+   "id": "dev:laptop",
+   "type": "workstation",
+   "name": "Contractor laptop",
+   "boundary": "control",
+   "c4": "deployment"
+  },
+  {
+   "id": "plc:sis",
+   "type": "plc",
+   "name": "Safety controller",
+   "boundary": "sis",
+   "c4": "deployment"
+  },
+  {
+   "id": "acct:vendor",
+   "type": "serviceAccount",
+   "name": "Shared vendor account",
+   "boundary": "vendor"
+  },
+  {
+   "id": "sess:vendor-1",
+   "type": "session",
+   "name": "Vendor session 1",
+   "boundary": "otdmz",
+   "workload": "gw:remote",
+   "c4": "deployment"
+  },
+  {
+   "id": "sess:vendor-2",
+   "type": "session",
+   "name": "Vendor session 2",
+   "boundary": "otdmz",
+   "workload": "gw:remote",
+   "c4": "deployment"
+  },
+  {
+   "id": "sess:vendor-3",
+   "type": "session",
+   "name": "Vendor session 3",
+   "boundary": "otdmz",
+   "workload": "gw:remote",
+   "c4": "deployment"
+  },
+  {
+   "id": "sess:vendor-4",
+   "type": "session",
+   "name": "Vendor session 4",
+   "boundary": "otdmz",
+   "workload": "gw:remote",
+   "c4": "deployment"
+  }
+ ],
+ "relationships": [
+  {
+   "id": "r:plc:intake-1-1",
+   "from": "plc:intake-1",
+   "to": "io:intake-1-1",
+   "type": "controls"
+  },
+  {
+   "id": "r:plc:intake-1-2",
+   "from": "plc:intake-1",
+   "to": "io:intake-1-2",
+   "type": "controls"
+  },
+  {
+   "id": "r:scada-intake-1",
+   "from": "srv:scada",
+   "to": "plc:intake-1",
+   "type": "polls"
+  },
+  {
+   "id": "r:plc:intake-2-1",
+   "from": "plc:intake-2",
+   "to": "io:intake-2-1",
+   "type": "controls"
+  },
+  {
+   "id": "r:plc:intake-2-2",
+   "from": "plc:intake-2",
+   "to": "io:intake-2-2",
+   "type": "controls"
+  },
+  {
+   "id": "r:scada-intake-2",
+   "from": "srv:scada",
+   "to": "plc:intake-2",
+   "type": "polls"
+  },
+  {
+   "id": "r:plc:dosing-1-1",
+   "from": "plc:dosing-1",
+   "to": "io:dosing-1-1",
+   "type": "controls"
+  },
+  {
+   "id": "r:plc:dosing-1-2",
+   "from": "plc:dosing-1",
+   "to": "io:dosing-1-2",
+   "type": "controls"
+  },
+  {
+   "id": "r:scada-dosing-1",
+   "from": "srv:scada",
+   "to": "plc:dosing-1",
+   "type": "polls"
+  },
+  {
+   "id": "r:plc:dosing-2-1",
+   "from": "plc:dosing-2",
+   "to": "io:dosing-2-1",
+   "type": "controls"
+  },
+  {
+   "id": "r:plc:dosing-2-2",
+   "from": "plc:dosing-2",
+   "to": "io:dosing-2-2",
+   "type": "controls"
+  },
+  {
+   "id": "r:scada-dosing-2",
+   "from": "srv:scada",
+   "to": "plc:dosing-2",
+   "type": "polls"
+  },
+  {
+   "id": "r:plc:filtration-1-1",
+   "from": "plc:filtration-1",
+   "to": "io:filtration-1-1",
+   "type": "controls"
+  },
+  {
+   "id": "r:plc:filtration-1-2",
+   "from": "plc:filtration-1",
+   "to": "io:filtration-1-2",
+   "type": "controls"
+  },
+  {
+   "id": "r:scada-filtration-1",
+   "from": "srv:scada",
+   "to": "plc:filtration-1",
+   "type": "polls"
+  },
+  {
+   "id": "r:plc:filtration-2-1",
+   "from": "plc:filtration-2",
+   "to": "io:filtration-2-1",
+   "type": "controls"
+  },
+  {
+   "id": "r:plc:filtration-2-2",
+   "from": "plc:filtration-2",
+   "to": "io:filtration-2-2",
+   "type": "controls"
+  },
+  {
+   "id": "r:scada-filtration-2",
+   "from": "srv:scada",
+   "to": "plc:filtration-2",
+   "type": "polls"
+  },
+  {
+   "id": "r:plc:filtration-3-1",
+   "from": "plc:filtration-3",
+   "to": "io:filtration-3-1",
+   "type": "controls"
+  },
+  {
+   "id": "r:plc:filtration-3-2",
+   "from": "plc:filtration-3",
+   "to": "io:filtration-3-2",
+   "type": "controls"
+  },
+  {
+   "id": "r:scada-filtration-3",
+   "from": "srv:scada",
+   "to": "plc:filtration-3",
+   "type": "polls"
+  },
+  {
+   "id": "r:operator-hmi",
+   "from": "actor:operator",
+   "to": "hmi:1",
+   "type": "operates"
+  },
+  {
+   "id": "r:scada-water",
+   "from": "srv:scada",
+   "to": "svc:water",
+   "type": "realizes"
+  },
+  {
+   "id": "r:hmi-1",
+   "from": "hmi:1",
+   "to": "srv:scada",
+   "type": "displays"
+  },
+  {
+   "id": "r:hmi-2",
+   "from": "hmi:2",
+   "to": "srv:scada",
+   "type": "displays"
+  },
+  {
+   "id": "r:hmi-3",
+   "from": "hmi:3",
+   "to": "srv:scada",
+   "type": "displays"
+  },
+  {
+   "id": "r:scada-hist",
+   "from": "srv:scada",
+   "to": "srv:historian",
+   "type": "writes"
+  },
+  {
+   "id": "r:hist-opc",
+   "from": "srv:historian",
+   "to": "srv:opc",
+   "type": "replicates"
+  },
+  {
+   "id": "r:opc-it",
+   "from": "srv:opc",
+   "to": "srv:it-files",
+   "type": "exports"
+  },
+  {
+   "id": "r:billing-hist",
+   "from": "wks:billing",
+   "to": "srv:historian",
+   "type": "queries"
+  },
+  {
+   "id": "r:vendor-gw",
+   "from": "ext:vendor",
+   "to": "gw:remote",
+   "type": "connects"
+  },
+  {
+   "id": "r:vendor-acct",
+   "from": "ext:vendor",
+   "to": "acct:vendor",
+   "type": "uses"
+  },
+  {
+   "id": "r:gw-eng",
+   "from": "gw:remote",
+   "to": "wks:eng",
+   "type": "rdp"
+  },
+  {
+   "id": "r:gw-scada",
+   "from": "gw:remote",
+   "to": "srv:scada",
+   "type": "rdp"
+  },
+  {
+   "id": "r:eng-dosing",
+   "from": "wks:eng",
+   "to": "plc:dosing-1",
+   "type": "programs"
+  },
+  {
+   "id": "r:eng-intake",
+   "from": "wks:eng",
+   "to": "plc:intake-1",
+   "type": "programs"
+  },
+  {
+   "id": "r:eng-sis",
+   "from": "wks:eng",
+   "to": "plc:sis",
+   "type": "programs"
+  },
+  {
+   "id": "r:modem-dosing",
+   "from": "dev:modem",
+   "to": "plc:dosing-2",
+   "type": "connects"
+  },
+  {
+   "id": "r:laptop-eng",
+   "from": "dev:laptop",
+   "to": "wks:eng",
+   "type": "smb"
+  },
+  {
+   "id": "r:patch-eng",
+   "from": "srv:patch",
+   "to": "wks:eng",
+   "type": "updates"
+  }
+ ],
+ "claims": [
+  {
+   "subject": "svc:water",
+   "attribute": "owner",
+   "value": "operations",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "svc:water",
+   "attribute": "criticality",
+   "value": "essential-service",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "wks:billing",
+   "attribute": "osVersion",
+   "value": "win11-24h2",
+   "feed": "it-edr",
+   "observedAt": "2026-12-01T11:54:00Z"
+  },
+  {
+   "subject": "wks:billing",
+   "attribute": "owner",
+   "value": "finance",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "srv:it-files",
+   "attribute": "osVersion",
+   "value": "srv-2022",
+   "feed": "it-edr",
+   "observedAt": "2026-12-01T11:54:00Z"
+  },
+  {
+   "subject": "srv:it-files",
+   "attribute": "owner",
+   "value": "it",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "fw:plant",
+   "attribute": "firmware",
+   "value": "9.4.2",
+   "feed": "fw-config",
+   "observedAt": "2026-12-01T03:00:00Z"
+  },
+  {
+   "subject": "fw:plant",
+   "attribute": "rules",
+   "value": 61,
+   "feed": "fw-config",
+   "observedAt": "2026-12-01T03:00:00Z"
+  },
+  {
+   "subject": "fw:plant",
+   "attribute": "firmware",
+   "value": "9.1.0",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "fw:plant",
+   "attribute": "owner",
+   "value": "it",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "fw:plant",
+   "attribute": "rules",
+   "value": 34,
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "fw:plant",
+   "attribute": "vendor",
+   "value": "firewall",
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "gw:remote",
+   "attribute": "mfa",
+   "value": false,
+   "feed": "remote-gw",
+   "observedAt": "2026-12-01T11:40:00Z"
+  },
+  {
+   "subject": "gw:remote",
+   "attribute": "sharedAccount",
+   "value": true,
+   "feed": "remote-gw",
+   "observedAt": "2026-12-01T11:40:00Z"
+  },
+  {
+   "subject": "gw:remote",
+   "attribute": "mfa",
+   "value": true,
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "gw:remote",
+   "attribute": "owner",
+   "value": "it",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "gw:remote",
+   "attribute": "listening",
+   "value": "https,rdp",
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "srv:patch",
+   "attribute": "owner",
+   "value": "it",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "srv:patch",
+   "attribute": "osVersion",
+   "value": "srv-2016",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "srv:scada",
+   "attribute": "osVersion",
+   "value": "srv-2019",
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "srv:scada",
+   "attribute": "listening",
+   "value": "opc,https",
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "srv:scada",
+   "attribute": "osVersion",
+   "value": "srv-2019",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "srv:scada",
+   "attribute": "owner",
+   "value": "operations",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "srv:scada",
+   "attribute": "criticality",
+   "value": "high",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "srv:scada",
+   "attribute": "osVersion",
+   "value": "srv-2019",
+   "feed": "advisories",
+   "observedAt": "2026-11-26T12:00:00Z"
+  },
+  {
+   "subject": "srv:scada",
+   "attribute": "openAdvisories",
+   "value": 1,
+   "feed": "advisories",
+   "observedAt": "2026-11-26T12:00:00Z"
+  },
+  {
+   "subject": "srv:historian",
+   "attribute": "osVersion",
+   "value": "srv-2019",
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "srv:historian",
+   "attribute": "listening",
+   "value": "opc,https",
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "srv:historian",
+   "attribute": "osVersion",
+   "value": "srv-2019",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "srv:historian",
+   "attribute": "owner",
+   "value": "operations",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "srv:historian",
+   "attribute": "criticality",
+   "value": "high",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "srv:historian",
+   "attribute": "osVersion",
+   "value": "srv-2019",
+   "feed": "advisories",
+   "observedAt": "2026-11-26T12:00:00Z"
+  },
+  {
+   "subject": "srv:historian",
+   "attribute": "openAdvisories",
+   "value": 1,
+   "feed": "advisories",
+   "observedAt": "2026-11-26T12:00:00Z"
+  },
+  {
+   "subject": "wks:eng",
+   "attribute": "osVersion",
+   "value": "win10-ltsc",
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "wks:eng",
+   "attribute": "listening",
+   "value": "rdp,smb",
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "wks:eng",
+   "attribute": "osVersion",
+   "value": "win10-ltsc",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "wks:eng",
+   "attribute": "owner",
+   "value": "operations",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "wks:eng",
+   "attribute": "criticality",
+   "value": "high",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "wks:eng",
+   "attribute": "osVersion",
+   "value": "win10-ltsc",
+   "feed": "advisories",
+   "observedAt": "2026-11-26T12:00:00Z"
+  },
+  {
+   "subject": "wks:eng",
+   "attribute": "openAdvisories",
+   "value": 1,
+   "feed": "advisories",
+   "observedAt": "2026-11-26T12:00:00Z"
+  },
+  {
+   "subject": "srv:opc",
+   "attribute": "osVersion",
+   "value": "srv-2012r2",
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "srv:opc",
+   "attribute": "listening",
+   "value": "opc,https",
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "srv:opc",
+   "attribute": "osVersion",
+   "value": "srv-2016",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "srv:opc",
+   "attribute": "owner",
+   "value": "operations",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "srv:opc",
+   "attribute": "criticality",
+   "value": "high",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "srv:opc",
+   "attribute": "osVersion",
+   "value": "srv-2016",
+   "feed": "advisories",
+   "observedAt": "2026-11-26T12:00:00Z"
+  },
+  {
+   "subject": "srv:opc",
+   "attribute": "openAdvisories",
+   "value": 0,
+   "feed": "advisories",
+   "observedAt": "2026-11-26T12:00:00Z"
+  },
+  {
+   "subject": "hmi:1",
+   "attribute": "firmware",
+   "value": "3.4",
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "hmi:1",
+   "attribute": "firmware",
+   "value": "3.4",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "hmi:1",
+   "attribute": "owner",
+   "value": "operations",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "hmi:2",
+   "attribute": "firmware",
+   "value": "3.1",
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "hmi:2",
+   "attribute": "firmware",
+   "value": "3.4",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "hmi:2",
+   "attribute": "owner",
+   "value": "operations",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "hmi:3",
+   "attribute": "firmware",
+   "value": "3.4",
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "hmi:3",
+   "attribute": "firmware",
+   "value": "3.4",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "hmi:3",
+   "attribute": "owner",
+   "value": "operations",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "plc:intake-1",
+   "attribute": "firmware",
+   "value": "2.9.3",
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "plc:intake-1",
+   "attribute": "mode",
+   "value": "run",
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "plc:intake-1",
+   "attribute": "firmware",
+   "value": "2.9.3",
+   "feed": "plc-config",
+   "observedAt": "2026-11-28T12:00:00Z"
+  },
+  {
+   "subject": "plc:intake-1",
+   "attribute": "programVersion",
+   "value": "r40",
+   "feed": "plc-config",
+   "observedAt": "2026-11-28T12:00:00Z"
+  },
+  {
+   "subject": "plc:intake-1",
+   "attribute": "mode",
+   "value": "run",
+   "feed": "plc-config",
+   "observedAt": "2026-11-28T12:00:00Z"
+  },
+  {
+   "subject": "plc:intake-1",
+   "attribute": "firmware",
+   "value": "2.9.3",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "plc:intake-1",
+   "attribute": "owner",
+   "value": "operations",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "plc:intake-1",
+   "attribute": "programVersion",
+   "value": "r40",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "plc:intake-1",
+   "attribute": "firmware",
+   "value": "2.9.3",
+   "feed": "advisories",
+   "observedAt": "2026-11-26T12:00:00Z"
+  },
+  {
+   "subject": "plc:intake-1",
+   "attribute": "openAdvisories",
+   "value": 0,
+   "feed": "advisories",
+   "observedAt": "2026-11-26T12:00:00Z"
+  },
+  {
+   "subject": "io:intake-1-1",
+   "attribute": "tag",
+   "value": "INTAKE.PUMP.11",
+   "feed": "historian",
+   "observedAt": "2026-12-01T11:58:00Z"
+  },
+  {
+   "subject": "io:intake-1-1",
+   "attribute": "owner",
+   "value": "operations",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "r:plc:intake-1-1",
+   "attribute": "exists",
+   "value": true,
+   "feed": "plc-config",
+   "observedAt": "2026-11-28T12:00:00Z"
+  },
+  {
+   "subject": "io:intake-1-2",
+   "attribute": "tag",
+   "value": "INTAKE.PUMP.12",
+   "feed": "historian",
+   "observedAt": "2026-12-01T11:58:00Z"
+  },
+  {
+   "subject": "io:intake-1-2",
+   "attribute": "owner",
+   "value": "operations",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "r:plc:intake-1-2",
+   "attribute": "exists",
+   "value": true,
+   "feed": "plc-config",
+   "observedAt": "2026-11-28T12:00:00Z"
+  },
+  {
+   "subject": "r:scada-intake-1",
+   "attribute": "exists",
+   "value": true,
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "r:scada-intake-1",
+   "attribute": "exists",
+   "value": true,
+   "feed": "drawings",
+   "observedAt": "2026-02-04T12:00:00Z"
+  },
+  {
+   "subject": "plc:intake-2",
+   "attribute": "firmware",
+   "value": "2.9.3",
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "plc:intake-2",
+   "attribute": "mode",
+   "value": "run",
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "plc:intake-2",
+   "attribute": "firmware",
+   "value": "2.9.3",
+   "feed": "plc-config",
+   "observedAt": "2026-11-28T12:00:00Z"
+  },
+  {
+   "subject": "plc:intake-2",
+   "attribute": "programVersion",
+   "value": "r40",
+   "feed": "plc-config",
+   "observedAt": "2026-11-28T12:00:00Z"
+  },
+  {
+   "subject": "plc:intake-2",
+   "attribute": "mode",
+   "value": "run",
+   "feed": "plc-config",
+   "observedAt": "2026-11-28T12:00:00Z"
+  },
+  {
+   "subject": "plc:intake-2",
+   "attribute": "firmware",
+   "value": "2.9.3",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "plc:intake-2",
+   "attribute": "owner",
+   "value": "operations",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "plc:intake-2",
+   "attribute": "programVersion",
+   "value": "r40",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "plc:intake-2",
+   "attribute": "firmware",
+   "value": "2.9.3",
+   "feed": "advisories",
+   "observedAt": "2026-11-26T12:00:00Z"
+  },
+  {
+   "subject": "plc:intake-2",
+   "attribute": "openAdvisories",
+   "value": 0,
+   "feed": "advisories",
+   "observedAt": "2026-11-26T12:00:00Z"
+  },
+  {
+   "subject": "io:intake-2-1",
+   "attribute": "tag",
+   "value": "INTAKE.PUMP.21",
+   "feed": "historian",
+   "observedAt": "2026-12-01T11:58:00Z"
+  },
+  {
+   "subject": "io:intake-2-1",
+   "attribute": "owner",
+   "value": "operations",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "r:plc:intake-2-1",
+   "attribute": "exists",
+   "value": true,
+   "feed": "plc-config",
+   "observedAt": "2026-11-28T12:00:00Z"
+  },
+  {
+   "subject": "io:intake-2-2",
+   "attribute": "tag",
+   "value": "INTAKE.PUMP.22",
+   "feed": "historian",
+   "observedAt": "2026-12-01T11:58:00Z"
+  },
+  {
+   "subject": "io:intake-2-2",
+   "attribute": "owner",
+   "value": "operations",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "r:plc:intake-2-2",
+   "attribute": "exists",
+   "value": true,
+   "feed": "plc-config",
+   "observedAt": "2026-11-28T12:00:00Z"
+  },
+  {
+   "subject": "r:scada-intake-2",
+   "attribute": "exists",
+   "value": true,
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "r:scada-intake-2",
+   "attribute": "exists",
+   "value": true,
+   "feed": "drawings",
+   "observedAt": "2026-02-04T12:00:00Z"
+  },
+  {
+   "subject": "plc:dosing-1",
+   "attribute": "firmware",
+   "value": "2.8.1",
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "plc:dosing-1",
+   "attribute": "mode",
+   "value": "program",
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "plc:dosing-1",
+   "attribute": "firmware",
+   "value": "2.8.1",
+   "feed": "plc-config",
+   "observedAt": "2026-11-28T12:00:00Z"
+  },
+  {
+   "subject": "plc:dosing-1",
+   "attribute": "programVersion",
+   "value": "r41",
+   "feed": "plc-config",
+   "observedAt": "2026-11-28T12:00:00Z"
+  },
+  {
+   "subject": "plc:dosing-1",
+   "attribute": "mode",
+   "value": "run",
+   "feed": "plc-config",
+   "observedAt": "2026-11-28T12:00:00Z"
+  },
+  {
+   "subject": "plc:dosing-1",
+   "attribute": "firmware",
+   "value": "2.9.3",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "plc:dosing-1",
+   "attribute": "owner",
+   "value": "operations",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "plc:dosing-1",
+   "attribute": "programVersion",
+   "value": "r40",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "plc:dosing-1",
+   "attribute": "firmware",
+   "value": "2.9.3",
+   "feed": "advisories",
+   "observedAt": "2026-11-26T12:00:00Z"
+  },
+  {
+   "subject": "plc:dosing-1",
+   "attribute": "openAdvisories",
+   "value": 0,
+   "feed": "advisories",
+   "observedAt": "2026-11-26T12:00:00Z"
+  },
+  {
+   "subject": "io:dosing-1-1",
+   "attribute": "tag",
+   "value": "DOSING.DOSING-PUMP.11",
+   "feed": "historian",
+   "observedAt": "2026-12-01T11:58:00Z"
+  },
+  {
+   "subject": "io:dosing-1-1",
+   "attribute": "owner",
+   "value": "operations",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "r:plc:dosing-1-1",
+   "attribute": "exists",
+   "value": true,
+   "feed": "plc-config",
+   "observedAt": "2026-11-28T12:00:00Z"
+  },
+  {
+   "subject": "io:dosing-1-2",
+   "attribute": "tag",
+   "value": "DOSING.ANALYZER.12",
+   "feed": "historian",
+   "observedAt": "2026-12-01T11:58:00Z"
+  },
+  {
+   "subject": "io:dosing-1-2",
+   "attribute": "owner",
+   "value": "operations",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "r:plc:dosing-1-2",
+   "attribute": "exists",
+   "value": true,
+   "feed": "plc-config",
+   "observedAt": "2026-11-28T12:00:00Z"
+  },
+  {
+   "subject": "r:scada-dosing-1",
+   "attribute": "exists",
+   "value": true,
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "r:scada-dosing-1",
+   "attribute": "exists",
+   "value": true,
+   "feed": "drawings",
+   "observedAt": "2026-02-04T12:00:00Z"
+  },
+  {
+   "subject": "plc:dosing-2",
+   "attribute": "firmware",
+   "value": "2.9.3",
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "plc:dosing-2",
+   "attribute": "mode",
+   "value": "run",
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "plc:dosing-2",
+   "attribute": "firmware",
+   "value": "2.9.3",
+   "feed": "plc-config",
+   "observedAt": "2026-11-28T12:00:00Z"
+  },
+  {
+   "subject": "plc:dosing-2",
+   "attribute": "programVersion",
+   "value": "r40",
+   "feed": "plc-config",
+   "observedAt": "2026-11-28T12:00:00Z"
+  },
+  {
+   "subject": "plc:dosing-2",
+   "attribute": "mode",
+   "value": "run",
+   "feed": "plc-config",
+   "observedAt": "2026-11-28T12:00:00Z"
+  },
+  {
+   "subject": "plc:dosing-2",
+   "attribute": "firmware",
+   "value": "2.9.3",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "plc:dosing-2",
+   "attribute": "owner",
+   "value": "operations",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "plc:dosing-2",
+   "attribute": "programVersion",
+   "value": "r40",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "plc:dosing-2",
+   "attribute": "firmware",
+   "value": "2.9.3",
+   "feed": "advisories",
+   "observedAt": "2026-11-26T12:00:00Z"
+  },
+  {
+   "subject": "plc:dosing-2",
+   "attribute": "openAdvisories",
+   "value": 0,
+   "feed": "advisories",
+   "observedAt": "2026-11-26T12:00:00Z"
+  },
+  {
+   "subject": "io:dosing-2-1",
+   "attribute": "tag",
+   "value": "DOSING.DOSING-PUMP.21",
+   "feed": "historian",
+   "observedAt": "2026-12-01T11:58:00Z"
+  },
+  {
+   "subject": "io:dosing-2-1",
+   "attribute": "owner",
+   "value": "operations",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "r:plc:dosing-2-1",
+   "attribute": "exists",
+   "value": true,
+   "feed": "plc-config",
+   "observedAt": "2026-11-28T12:00:00Z"
+  },
+  {
+   "subject": "io:dosing-2-2",
+   "attribute": "tag",
+   "value": "DOSING.ANALYZER.22",
+   "feed": "historian",
+   "observedAt": "2026-12-01T11:58:00Z"
+  },
+  {
+   "subject": "io:dosing-2-2",
+   "attribute": "owner",
+   "value": "operations",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "r:plc:dosing-2-2",
+   "attribute": "exists",
+   "value": true,
+   "feed": "plc-config",
+   "observedAt": "2026-11-28T12:00:00Z"
+  },
+  {
+   "subject": "r:scada-dosing-2",
+   "attribute": "exists",
+   "value": true,
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "r:scada-dosing-2",
+   "attribute": "exists",
+   "value": true,
+   "feed": "drawings",
+   "observedAt": "2026-02-04T12:00:00Z"
+  },
+  {
+   "subject": "plc:filtration-1",
+   "attribute": "firmware",
+   "value": "2.9.3",
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "plc:filtration-1",
+   "attribute": "mode",
+   "value": "run",
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "plc:filtration-1",
+   "attribute": "firmware",
+   "value": "2.9.3",
+   "feed": "plc-config",
+   "observedAt": "2026-11-11T12:00:00Z"
+  },
+  {
+   "subject": "plc:filtration-1",
+   "attribute": "programVersion",
+   "value": "r40",
+   "feed": "plc-config",
+   "observedAt": "2026-11-11T12:00:00Z"
+  },
+  {
+   "subject": "plc:filtration-1",
+   "attribute": "mode",
+   "value": "run",
+   "feed": "plc-config",
+   "observedAt": "2026-11-11T12:00:00Z"
+  },
+  {
+   "subject": "plc:filtration-1",
+   "attribute": "firmware",
+   "value": "2.9.3",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "plc:filtration-1",
+   "attribute": "owner",
+   "value": "operations",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "plc:filtration-1",
+   "attribute": "programVersion",
+   "value": "r40",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "plc:filtration-1",
+   "attribute": "firmware",
+   "value": "2.9.3",
+   "feed": "advisories",
+   "observedAt": "2026-11-26T12:00:00Z"
+  },
+  {
+   "subject": "plc:filtration-1",
+   "attribute": "openAdvisories",
+   "value": 0,
+   "feed": "advisories",
+   "observedAt": "2026-11-26T12:00:00Z"
+  },
+  {
+   "subject": "io:filtration-1-1",
+   "attribute": "tag",
+   "value": "FILTRATION.VALVE.11",
+   "feed": "historian",
+   "observedAt": "2026-12-01T11:58:00Z"
+  },
+  {
+   "subject": "io:filtration-1-1",
+   "attribute": "owner",
+   "value": "operations",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "r:plc:filtration-1-1",
+   "attribute": "exists",
+   "value": true,
+   "feed": "plc-config",
+   "observedAt": "2026-11-28T12:00:00Z"
+  },
+  {
+   "subject": "io:filtration-1-2",
+   "attribute": "tag",
+   "value": "FILTRATION.VALVE.12",
+   "feed": "historian",
+   "observedAt": "2026-12-01T11:58:00Z"
+  },
+  {
+   "subject": "io:filtration-1-2",
+   "attribute": "owner",
+   "value": "operations",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "r:plc:filtration-1-2",
+   "attribute": "exists",
+   "value": true,
+   "feed": "plc-config",
+   "observedAt": "2026-11-28T12:00:00Z"
+  },
+  {
+   "subject": "r:scada-filtration-1",
+   "attribute": "exists",
+   "value": true,
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "r:scada-filtration-1",
+   "attribute": "exists",
+   "value": true,
+   "feed": "drawings",
+   "observedAt": "2026-02-04T12:00:00Z"
+  },
+  {
+   "subject": "plc:filtration-2",
+   "attribute": "firmware",
+   "value": "2.9.3",
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "plc:filtration-2",
+   "attribute": "mode",
+   "value": "run",
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "plc:filtration-2",
+   "attribute": "firmware",
+   "value": "2.9.3",
+   "feed": "plc-config",
+   "observedAt": "2026-11-11T12:00:00Z"
+  },
+  {
+   "subject": "plc:filtration-2",
+   "attribute": "programVersion",
+   "value": "r40",
+   "feed": "plc-config",
+   "observedAt": "2026-11-11T12:00:00Z"
+  },
+  {
+   "subject": "plc:filtration-2",
+   "attribute": "mode",
+   "value": "run",
+   "feed": "plc-config",
+   "observedAt": "2026-11-11T12:00:00Z"
+  },
+  {
+   "subject": "plc:filtration-2",
+   "attribute": "firmware",
+   "value": "2.9.3",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "plc:filtration-2",
+   "attribute": "owner",
+   "value": "operations",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "plc:filtration-2",
+   "attribute": "programVersion",
+   "value": "r40",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "plc:filtration-2",
+   "attribute": "firmware",
+   "value": "2.9.3",
+   "feed": "advisories",
+   "observedAt": "2026-11-26T12:00:00Z"
+  },
+  {
+   "subject": "plc:filtration-2",
+   "attribute": "openAdvisories",
+   "value": 0,
+   "feed": "advisories",
+   "observedAt": "2026-11-26T12:00:00Z"
+  },
+  {
+   "subject": "io:filtration-2-1",
+   "attribute": "tag",
+   "value": "FILTRATION.VALVE.21",
+   "feed": "historian",
+   "observedAt": "2026-12-01T11:58:00Z"
+  },
+  {
+   "subject": "io:filtration-2-1",
+   "attribute": "owner",
+   "value": "operations",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "r:plc:filtration-2-1",
+   "attribute": "exists",
+   "value": true,
+   "feed": "plc-config",
+   "observedAt": "2026-11-28T12:00:00Z"
+  },
+  {
+   "subject": "io:filtration-2-2",
+   "attribute": "tag",
+   "value": "FILTRATION.VALVE.22",
+   "feed": "historian",
+   "observedAt": "2026-12-01T11:58:00Z"
+  },
+  {
+   "subject": "io:filtration-2-2",
+   "attribute": "owner",
+   "value": "operations",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "r:plc:filtration-2-2",
+   "attribute": "exists",
+   "value": true,
+   "feed": "plc-config",
+   "observedAt": "2026-11-28T12:00:00Z"
+  },
+  {
+   "subject": "r:scada-filtration-2",
+   "attribute": "exists",
+   "value": true,
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "r:scada-filtration-2",
+   "attribute": "exists",
+   "value": true,
+   "feed": "drawings",
+   "observedAt": "2026-02-04T12:00:00Z"
+  },
+  {
+   "subject": "plc:filtration-3",
+   "attribute": "firmware",
+   "value": "2.9.3",
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "plc:filtration-3",
+   "attribute": "mode",
+   "value": "run",
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "plc:filtration-3",
+   "attribute": "firmware",
+   "value": "2.9.3",
+   "feed": "plc-config",
+   "observedAt": "2026-11-11T12:00:00Z"
+  },
+  {
+   "subject": "plc:filtration-3",
+   "attribute": "programVersion",
+   "value": "r40",
+   "feed": "plc-config",
+   "observedAt": "2026-11-11T12:00:00Z"
+  },
+  {
+   "subject": "plc:filtration-3",
+   "attribute": "mode",
+   "value": "run",
+   "feed": "plc-config",
+   "observedAt": "2026-11-11T12:00:00Z"
+  },
+  {
+   "subject": "plc:filtration-3",
+   "attribute": "firmware",
+   "value": "2.9.3",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "plc:filtration-3",
+   "attribute": "owner",
+   "value": "operations",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "plc:filtration-3",
+   "attribute": "programVersion",
+   "value": "r40",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "plc:filtration-3",
+   "attribute": "firmware",
+   "value": "2.9.3",
+   "feed": "advisories",
+   "observedAt": "2026-11-26T12:00:00Z"
+  },
+  {
+   "subject": "plc:filtration-3",
+   "attribute": "openAdvisories",
+   "value": 0,
+   "feed": "advisories",
+   "observedAt": "2026-11-26T12:00:00Z"
+  },
+  {
+   "subject": "io:filtration-3-1",
+   "attribute": "tag",
+   "value": "FILTRATION.VALVE.31",
+   "feed": "historian",
+   "observedAt": "2026-12-01T11:58:00Z"
+  },
+  {
+   "subject": "io:filtration-3-1",
+   "attribute": "owner",
+   "value": "operations",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "r:plc:filtration-3-1",
+   "attribute": "exists",
+   "value": true,
+   "feed": "plc-config",
+   "observedAt": "2026-11-28T12:00:00Z"
+  },
+  {
+   "subject": "io:filtration-3-2",
+   "attribute": "tag",
+   "value": "FILTRATION.VALVE.32",
+   "feed": "historian",
+   "observedAt": "2026-12-01T11:58:00Z"
+  },
+  {
+   "subject": "io:filtration-3-2",
+   "attribute": "owner",
+   "value": "operations",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "r:plc:filtration-3-2",
+   "attribute": "exists",
+   "value": true,
+   "feed": "plc-config",
+   "observedAt": "2026-11-28T12:00:00Z"
+  },
+  {
+   "subject": "r:scada-filtration-3",
+   "attribute": "exists",
+   "value": true,
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "r:scada-filtration-3",
+   "attribute": "exists",
+   "value": true,
+   "feed": "drawings",
+   "observedAt": "2026-02-04T12:00:00Z"
+  },
+  {
+   "subject": "plc:old-filter",
+   "attribute": "firmware",
+   "value": "2.4.0",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "plc:old-filter",
+   "attribute": "owner",
+   "value": "operations",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "plc:old-filter",
+   "attribute": "firmware",
+   "value": "2.4.0",
+   "feed": "advisories",
+   "observedAt": "2026-11-26T12:00:00Z"
+  },
+  {
+   "subject": "plc:old-filter",
+   "attribute": "openAdvisories",
+   "value": 3,
+   "feed": "advisories",
+   "observedAt": "2026-11-26T12:00:00Z"
+  },
+  {
+   "subject": "dev:modem",
+   "attribute": "vendor",
+   "value": "cellular-router",
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "dev:modem",
+   "attribute": "listening",
+   "value": "https,ssh",
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "dev:laptop",
+   "attribute": "osVersion",
+   "value": "win11-23h2",
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T07:00:00Z"
+  },
+  {
+   "subject": "dev:laptop",
+   "attribute": "listening",
+   "value": "smb",
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T07:00:00Z"
+  },
+  {
+   "subject": "plc:sis",
+   "attribute": "firmware",
+   "value": "1.6.0",
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "plc:sis",
+   "attribute": "mode",
+   "value": "run",
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "plc:sis",
+   "attribute": "firmware",
+   "value": "1.6.0",
+   "feed": "plc-config",
+   "observedAt": "2026-11-28T12:00:00Z"
+  },
+  {
+   "subject": "plc:sis",
+   "attribute": "mode",
+   "value": "run",
+   "feed": "plc-config",
+   "observedAt": "2026-11-28T12:00:00Z"
+  },
+  {
+   "subject": "plc:sis",
+   "attribute": "firmware",
+   "value": "1.6.0",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "plc:sis",
+   "attribute": "owner",
+   "value": "operations",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "plc:sis",
+   "attribute": "criticality",
+   "value": "safety",
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "acct:vendor",
+   "attribute": "mfa",
+   "value": false,
+   "feed": "remote-gw",
+   "observedAt": "2026-12-01T11:40:00Z"
+  },
+  {
+   "subject": "acct:vendor",
+   "attribute": "privileged",
+   "value": true,
+   "feed": "remote-gw",
+   "observedAt": "2026-12-01T11:40:00Z"
+  },
+  {
+   "subject": "acct:vendor",
+   "attribute": "lastAuth",
+   "value": "2026-11-30T17:00:00Z",
+   "feed": "remote-gw",
+   "observedAt": "2026-12-01T11:40:00Z"
+  },
+  {
+   "subject": "acct:vendor",
+   "attribute": "mfa",
+   "value": true,
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "acct:vendor",
+   "attribute": "privileged",
+   "value": false,
+   "feed": "register",
+   "observedAt": "2026-07-04T12:00:00Z"
+  },
+  {
+   "subject": "sess:vendor-1",
+   "attribute": "lifecycle",
+   "value": "session",
+   "feed": "remote-gw",
+   "observedAt": "2026-11-30T22:00:00Z"
+  },
+  {
+   "subject": "sess:vendor-1",
+   "attribute": "validFrom",
+   "value": "2026-11-30T17:00:00Z",
+   "feed": "remote-gw",
+   "observedAt": "2026-11-30T22:00:00Z"
+  },
+  {
+   "subject": "sess:vendor-1",
+   "attribute": "validTo",
+   "value": "2026-11-30T22:00:00Z",
+   "feed": "remote-gw",
+   "observedAt": "2026-11-30T22:00:00Z"
+  },
+  {
+   "subject": "sess:vendor-1",
+   "attribute": "source",
+   "value": "unfamiliar-network",
+   "feed": "remote-gw",
+   "observedAt": "2026-11-30T22:00:00Z"
+  },
+  {
+   "subject": "sess:vendor-2",
+   "attribute": "lifecycle",
+   "value": "session",
+   "feed": "remote-gw",
+   "observedAt": "2026-11-29T22:00:00Z"
+  },
+  {
+   "subject": "sess:vendor-2",
+   "attribute": "validFrom",
+   "value": "2026-11-29T17:00:00Z",
+   "feed": "remote-gw",
+   "observedAt": "2026-11-29T22:00:00Z"
+  },
+  {
+   "subject": "sess:vendor-2",
+   "attribute": "validTo",
+   "value": "2026-11-29T18:00:00Z",
+   "feed": "remote-gw",
+   "observedAt": "2026-11-29T22:00:00Z"
+  },
+  {
+   "subject": "sess:vendor-2",
+   "attribute": "source",
+   "value": "vendor-office",
+   "feed": "remote-gw",
+   "observedAt": "2026-11-29T22:00:00Z"
+  },
+  {
+   "subject": "sess:vendor-3",
+   "attribute": "lifecycle",
+   "value": "session",
+   "feed": "remote-gw",
+   "observedAt": "2026-11-23T19:00:00Z"
+  },
+  {
+   "subject": "sess:vendor-3",
+   "attribute": "validFrom",
+   "value": "2026-11-23T14:00:00Z",
+   "feed": "remote-gw",
+   "observedAt": "2026-11-23T19:00:00Z"
+  },
+  {
+   "subject": "sess:vendor-3",
+   "attribute": "validTo",
+   "value": "2026-11-23T16:00:00Z",
+   "feed": "remote-gw",
+   "observedAt": "2026-11-23T19:00:00Z"
+  },
+  {
+   "subject": "sess:vendor-3",
+   "attribute": "source",
+   "value": "vendor-office",
+   "feed": "remote-gw",
+   "observedAt": "2026-11-23T19:00:00Z"
+  },
+  {
+   "subject": "sess:vendor-4",
+   "attribute": "lifecycle",
+   "value": "session",
+   "feed": "remote-gw",
+   "observedAt": "2026-11-15T01:00:00Z"
+  },
+  {
+   "subject": "sess:vendor-4",
+   "attribute": "validFrom",
+   "value": "2026-11-14T20:00:00Z",
+   "feed": "remote-gw",
+   "observedAt": "2026-11-15T01:00:00Z"
+  },
+  {
+   "subject": "sess:vendor-4",
+   "attribute": "validTo",
+   "value": "2026-11-14T21:00:00Z",
+   "feed": "remote-gw",
+   "observedAt": "2026-11-15T01:00:00Z"
+  },
+  {
+   "subject": "sess:vendor-4",
+   "attribute": "source",
+   "value": "vendor-office",
+   "feed": "remote-gw",
+   "observedAt": "2026-11-15T01:00:00Z"
+  },
+  {
+   "subject": "r:hmi-1",
+   "attribute": "exists",
+   "value": true,
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "r:hmi-1",
+   "attribute": "exists",
+   "value": true,
+   "feed": "drawings",
+   "observedAt": "2026-02-04T12:00:00Z"
+  },
+  {
+   "subject": "r:hmi-2",
+   "attribute": "exists",
+   "value": true,
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "r:hmi-2",
+   "attribute": "exists",
+   "value": true,
+   "feed": "drawings",
+   "observedAt": "2026-02-04T12:00:00Z"
+  },
+  {
+   "subject": "r:hmi-3",
+   "attribute": "exists",
+   "value": true,
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "r:hmi-3",
+   "attribute": "exists",
+   "value": true,
+   "feed": "drawings",
+   "observedAt": "2026-02-04T12:00:00Z"
+  },
+  {
+   "subject": "r:scada-hist",
+   "attribute": "exists",
+   "value": true,
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "r:scada-hist",
+   "attribute": "exists",
+   "value": true,
+   "feed": "drawings",
+   "observedAt": "2026-02-04T12:00:00Z"
+  },
+  {
+   "subject": "r:hist-opc",
+   "attribute": "exists",
+   "value": true,
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "r:hist-opc",
+   "attribute": "exists",
+   "value": true,
+   "feed": "drawings",
+   "observedAt": "2026-02-04T12:00:00Z"
+  },
+  {
+   "subject": "r:opc-it",
+   "attribute": "exists",
+   "value": true,
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:56:00Z"
+  },
+  {
+   "subject": "r:opc-it",
+   "attribute": "exists",
+   "value": true,
+   "feed": "fw-config",
+   "observedAt": "2026-12-01T03:00:00Z"
+  },
+  {
+   "subject": "r:opc-it",
+   "attribute": "exists",
+   "value": true,
+   "feed": "drawings",
+   "observedAt": "2026-02-04T12:00:00Z"
+  },
+  {
+   "subject": "r:billing-hist",
+   "attribute": "exists",
+   "value": true,
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T11:20:00Z"
+  },
+  {
+   "subject": "r:billing-hist",
+   "attribute": "exists",
+   "value": true,
+   "feed": "fw-config",
+   "observedAt": "2026-12-01T03:00:00Z"
+  },
+  {
+   "subject": "r:vendor-gw",
+   "attribute": "exists",
+   "value": true,
+   "feed": "remote-gw",
+   "observedAt": "2026-11-30T17:00:00Z"
+  },
+  {
+   "subject": "r:vendor-gw",
+   "attribute": "exists",
+   "value": true,
+   "feed": "drawings",
+   "observedAt": "2026-02-04T12:00:00Z"
+  },
+  {
+   "subject": "r:vendor-acct",
+   "attribute": "exists",
+   "value": true,
+   "feed": "remote-gw",
+   "observedAt": "2026-11-30T17:00:00Z"
+  },
+  {
+   "subject": "r:gw-eng",
+   "attribute": "exists",
+   "value": true,
+   "feed": "ot-monitor",
+   "observedAt": "2026-11-30T17:00:00Z"
+  },
+  {
+   "subject": "r:gw-eng",
+   "attribute": "exists",
+   "value": true,
+   "feed": "fw-config",
+   "observedAt": "2026-12-01T03:00:00Z"
+  },
+  {
+   "subject": "r:gw-eng",
+   "attribute": "exists",
+   "value": true,
+   "feed": "drawings",
+   "observedAt": "2026-02-04T12:00:00Z"
+  },
+  {
+   "subject": "r:gw-scada",
+   "attribute": "exists",
+   "value": true,
+   "feed": "ot-monitor",
+   "observedAt": "2026-11-30T18:00:00Z"
+  },
+  {
+   "subject": "r:gw-scada",
+   "attribute": "exists",
+   "value": true,
+   "feed": "fw-config",
+   "observedAt": "2026-12-01T03:00:00Z"
+  },
+  {
+   "subject": "r:eng-dosing",
+   "attribute": "exists",
+   "value": true,
+   "feed": "ot-monitor",
+   "observedAt": "2026-11-30T19:00:00Z"
+  },
+  {
+   "subject": "r:eng-dosing",
+   "attribute": "exists",
+   "value": true,
+   "feed": "drawings",
+   "observedAt": "2026-02-04T12:00:00Z"
+  },
+  {
+   "subject": "r:eng-intake",
+   "attribute": "exists",
+   "value": true,
+   "feed": "drawings",
+   "observedAt": "2026-02-04T12:00:00Z"
+  },
+  {
+   "subject": "r:eng-sis",
+   "attribute": "exists",
+   "value": true,
+   "feed": "ot-monitor",
+   "observedAt": "2026-11-30T20:00:00Z"
+  },
+  {
+   "subject": "r:modem-dosing",
+   "attribute": "exists",
+   "value": true,
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T09:00:00Z"
+  },
+  {
+   "subject": "r:laptop-eng",
+   "attribute": "exists",
+   "value": true,
+   "feed": "ot-monitor",
+   "observedAt": "2026-12-01T07:00:00Z"
+  },
+  {
+   "subject": "r:patch-eng",
+   "attribute": "exists",
+   "value": true,
+   "feed": "drawings",
+   "observedAt": "2026-02-04T12:00:00Z"
+  }
+ ],
+ "adjudications": [
+  {
+   "subject": "plc:old-filter",
+   "attribute": "state",
+   "value": "retired",
+   "author": "Plant engineer",
+   "decidedAt": "2026-11-27T12:00:00Z",
+   "note": "Removed in the 2025 filter upgrade. The register was never updated."
+  }
+ ],
+ "expectations": [
+  {
+   "type": "workstation",
+   "feed": "it-edr"
+  },
+  {
+   "type": "server",
+   "feed": "it-edr"
+  },
+  {
+   "type": "plc",
+   "feed": "plc-config"
+  }
+ ],
+ "reference": {
+  "framework": "MITRE ATT&CK for ICS",
+  "version": "20.1",
+  "tactics": [
+   {
+    "id": "initial-access",
+    "name": "Initial Access"
+   },
+   {
+    "id": "execution",
+    "name": "Execution"
+   },
+   {
+    "id": "persistence",
+    "name": "Persistence"
+   },
+   {
+    "id": "privilege-escalation",
+    "name": "Privilege Escalation"
+   },
+   {
+    "id": "evasion",
+    "name": "Evasion"
+   },
+   {
+    "id": "discovery",
+    "name": "Discovery"
+   },
+   {
+    "id": "lateral-movement",
+    "name": "Lateral Movement"
+   },
+   {
+    "id": "collection",
+    "name": "Collection"
+   },
+   {
+    "id": "command-and-control",
+    "name": "Command and Control"
+   },
+   {
+    "id": "inhibit-response-function",
+    "name": "Inhibit Response Function"
+   },
+   {
+    "id": "impair-process-control",
+    "name": "Impair Process Control"
+   },
+   {
+    "id": "impact",
+    "name": "Impact"
+   }
+  ],
+  "techniques": [
+   {
+    "id": "T0816",
+    "name": "Device Restart/Shutdown",
+    "tactics": [
+     "inhibit-response-function"
+    ]
+   },
+   {
+    "id": "T0822",
+    "name": "External Remote Services",
+    "tactics": [
+     "initial-access"
+    ]
+   },
+   {
+    "id": "T0831",
+    "name": "Manipulation of Control",
+    "tactics": [
+     "impact"
+    ]
+   },
+   {
+    "id": "T0836",
+    "name": "Modify Parameter",
+    "tactics": [
+     "impair-process-control"
+    ]
+   },
+   {
+    "id": "T0843",
+    "name": "Program Download",
+    "tactics": [
+     "lateral-movement"
+    ]
+   },
+   {
+    "id": "T0846",
+    "name": "Remote System Discovery",
+    "tactics": [
+     "discovery"
+    ]
+   },
+   {
+    "id": "T0859",
+    "name": "Valid Accounts",
+    "tactics": [
+     "persistence",
+     "lateral-movement"
+    ]
+   },
+   {
+    "id": "T0866",
+    "name": "Exploitation of Remote Services",
+    "tactics": [
+     "initial-access",
+     "lateral-movement"
+    ]
+   },
+   {
+    "id": "T0869",
+    "name": "Standard Application Layer Protocol",
+    "tactics": [
+     "command-and-control"
+    ]
+   },
+   {
+    "id": "T0878",
+    "name": "Alarm Suppression",
+    "tactics": [
+     "inhibit-response-function"
+    ]
+   },
+   {
+    "id": "T0886",
+    "name": "Remote Services",
+    "tactics": [
+     "initial-access",
+     "lateral-movement"
+    ]
+   },
+   {
+    "id": "T0888",
+    "name": "Remote System Information Discovery",
+    "tactics": [
+     "discovery"
+    ]
+   }
+  ],
+  "notice": "© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation."
+ },
+ "coverage": [
+  {
+   "technique": "T0822",
+   "feeds": [
+    "remote-gw"
+   ]
+  },
+  {
+   "technique": "T0859",
+   "feeds": [
+    "remote-gw"
+   ]
+  },
+  {
+   "technique": "T0846",
+   "feeds": [
+    "ot-monitor"
+   ]
+  },
+  {
+   "technique": "T0886",
+   "feeds": [
+    "ot-monitor"
+   ]
+  },
+  {
+   "technique": "T0843",
+   "feeds": [
+    "ot-monitor",
+    "plc-config"
+   ]
+  },
+  {
+   "technique": "T0836",
+   "feeds": [
+    "historian"
+   ]
+  },
+  {
+   "technique": "T0878",
+   "feeds": []
+  },
+  {
+   "technique": "T0831",
+   "feeds": [
+    "historian"
+   ]
+  },
+  {
+   "technique": "T0888",
+   "feeds": [
+    "ot-monitor"
+   ]
+  },
+  {
+   "technique": "T0866",
+   "feeds": [
+    "ot-monitor"
+   ]
+  },
+  {
+   "technique": "T0869",
+   "feeds": [
+    "ot-monitor"
+   ]
+  },
+  {
+   "technique": "T0816",
+   "feeds": [
+    "ot-monitor",
+    "historian"
+   ]
+  }
+ ],
+ "flows": [
+  {
+   "id": "f:dosing",
+   "name": "Vendor session to chlorine dosing",
+   "description": "A shared vendor account, used from the wrong place, reaches a controller through a workstation with no sensor.",
+   "steps": [
+    {
+     "id": "f:dosing.1",
+     "technique": "T0822",
+     "tactic": "initial-access",
+     "entity": "gw:remote",
+     "from": [],
+     "time": "2026-11-30T17:00:00Z",
+     "note": "Session on the remote access gateway from a network the vendor has never used.",
+     "observedBy": [
+      "remote-gw"
+     ]
+    },
+    {
+     "id": "f:dosing.2",
+     "technique": "T0859",
+     "tactic": "lateral-movement",
+     "entity": "acct:vendor",
+     "from": [
+      "f:dosing.1"
+     ],
+     "time": "2026-11-30T17:05:00Z",
+     "note": "The shared vendor account. The register says it has a second factor; the gateway says it does not.",
+     "observedBy": [
+      "remote-gw"
+     ]
+    },
+    {
+     "id": "f:dosing.3",
+     "technique": "T0846",
+     "tactic": "discovery",
+     "entity": "srv:scada",
+     "from": [
+      "f:dosing.2"
+     ],
+     "time": "2026-11-30T18:00:00Z",
+     "note": "Sweep of the operations network. The drawings show no path from the gateway to the SCADA server.",
+     "observedBy": [
+      "ot-monitor"
+     ]
+    },
+    {
+     "id": "f:dosing.4",
+     "technique": "T0886",
+     "tactic": "lateral-movement",
+     "entity": "wks:eng",
+     "from": [
+      "f:dosing.3"
+     ],
+     "time": "2026-11-30T18:30:00Z",
+     "note": "Remote desktop to the engineering workstation, which has no endpoint sensor.",
+     "observedBy": [
+      "ot-monitor"
+     ]
+    },
+    {
+     "id": "f:dosing.5",
+     "technique": "T0843",
+     "tactic": "lateral-movement",
+     "entity": "plc:dosing-1",
+     "from": [
+      "f:dosing.4"
+     ],
+     "time": "2026-11-30T19:00:00Z",
+     "note": "New program downloaded to dosing controller 1. It is still in program mode.",
+     "observedBy": [
+      "ot-monitor"
+     ]
+    },
+    {
+     "id": "f:dosing.6",
+     "technique": "T0836",
+     "tactic": "impair-process-control",
+     "entity": "plc:dosing-1",
+     "from": [
+      "f:dosing.5"
+     ],
+     "time": "2026-11-30T19:20:00Z",
+     "note": "Dosing setpoint limits widened.",
+     "observedBy": [
+      "historian"
+     ]
+    },
+    {
+     "id": "f:dosing.7",
+     "technique": "T0878",
+     "tactic": "inhibit-response-function",
+     "entity": "hmi:2",
+     "from": [
+      "f:dosing.6"
+     ],
+     "time": "2026-11-30T19:30:00Z",
+     "note": "High-chlorine alarm suppressed at operator station 2, which runs older firmware.",
+     "observedBy": []
+    },
+    {
+     "id": "f:dosing.8",
+     "technique": "T0831",
+     "tactic": "impact",
+     "entity": "io:dosing-1-1",
+     "from": [
+      "f:dosing.7"
+     ],
+     "time": "2026-11-30T20:00:00Z",
+     "note": "Dosing pump driven above its normal range until the safety controller trips it.",
+     "observedBy": [
+      "historian"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f:modem",
+   "name": "The modem in the dosing cabinet",
+   "description": "An undocumented cellular modem gives a second way in that no drawing shows.",
+   "steps": [
+    {
+     "id": "f:modem.1",
+     "technique": "T0822",
+     "tactic": "initial-access",
+     "entity": "dev:modem",
+     "from": [],
+     "time": "2026-11-27T08:00:00Z",
+     "note": "Management page of a cellular modem answers from the mobile network.",
+     "observedBy": []
+    },
+    {
+     "id": "f:modem.2",
+     "technique": "T0888",
+     "tactic": "discovery",
+     "entity": "plc:dosing-2",
+     "from": [
+      "f:modem.1"
+     ],
+     "time": "2026-11-27T09:00:00Z",
+     "note": "Controller identity and firmware read.",
+     "observedBy": [
+      "ot-monitor"
+     ]
+    },
+    {
+     "id": "f:modem.3",
+     "technique": "T0869",
+     "tactic": "command-and-control",
+     "entity": "dev:modem",
+     "from": [
+      "f:modem.2"
+     ],
+     "time": "2026-11-27T10:00:00Z",
+     "note": "Periodic outbound web requests from the cabinet.",
+     "observedBy": [
+      "ot-monitor"
+     ]
+    },
+    {
+     "id": "f:modem.4",
+     "technique": "T0816",
+     "tactic": "inhibit-response-function",
+     "entity": "plc:dosing-2",
+     "from": [
+      "f:modem.3"
+     ],
+     "time": "2026-11-27T18:00:00Z",
+     "note": "Controller restarted during the night shift.",
+     "observedBy": [
+      "ot-monitor",
+      "historian"
+     ]
+    }
+   ]
+  }
+ ]
+}
