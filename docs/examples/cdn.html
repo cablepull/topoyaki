@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>topoyaki</title>
+<meta name="description" content="Topoyaki: system mapping and visualization for security data. Runs from this one file.">
+<style>html,body{margin:0;height:100%;background:#12100e}#app{height:100vh;height:100dvh}</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript>Topoyaki needs JavaScript.</noscript>
+<script src="https://cdn.jsdelivr.net/gh/cablepull/topoyaki@v0.1.0/dist/topoyaki.js"></script>
+<script>
+(function () {
+  var params = {}; (location.hash || '').replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) params[p[0]] = decodeURIComponent(p[1] || ''); });
+  function go(datasets) {
+    Topoyaki.start(document.getElementById('app'), { datasets: datasets, dataset: params.example, view: params.view, mode: params.mode, engine: params.engine,
+      onState: function (s) { try { history.replaceState(null, '', '#example=' + encodeURIComponent(s.dataset || '') + '&view=' + s.view); } catch (e) { /* file pages may refuse */ } } })
+      .then(function (app) { window.topoyakiApp = app; if (params.select) app.select(params.select); });
+  }
+  Promise.all(["data/dashi-labs.json","data/miso-mutual.json","data/umami-assist.json","data/tamago-water.json"].map(function (u) { return fetch(u).then(function (r) { return r.json(); }); })).then(function (list) { go(list.map(function (d) { return { title: d.meta.title, data: d }; })); });
+})();
+</script>
+</body>
+</html>

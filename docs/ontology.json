@@ -1,0 +1,193 @@
+{
+ "topoyaki": "0.1.0",
+ "engine": "topoyaki-engine/1",
+ "contract": "1",
+ "vocabulary": {
+  "sourceClasses": [
+   "controlPlane",
+   "identityAndAccess",
+   "runtimeSensor",
+   "eventStore",
+   "derivedAnalyzer",
+   "declaredRecord",
+   "humanAdjudication",
+   "referenceKnowledge"
+  ],
+  "lifecycles": [
+   "scaling-group",
+   "pod",
+   "preemptible",
+   "serverless",
+   "job",
+   "container",
+   "session"
+  ],
+  "layers": [
+   "network",
+   "workload",
+   "data",
+   "identity"
+  ],
+  "c4Levels": [
+   "deployment",
+   "container",
+   "context"
+  ],
+  "discrepancyKinds": [
+   "unregistered",
+   "ghost",
+   "attributeConflict",
+   "staleness",
+   "coverageGap"
+  ],
+  "entityStates": [
+   "current",
+   "stale",
+   "ended",
+   "declared-only"
+  ],
+  "attributeStatuses": [
+   "single",
+   "agreed",
+   "conflict",
+   "adjudicated"
+  ],
+  "authority": {
+   "default": [
+    "controlPlane",
+    "identityAndAccess",
+    "runtimeSensor",
+    "eventStore",
+    "derivedAnalyzer",
+    "declaredRecord"
+   ],
+   "declaredFirst": {
+    "attributes": [
+     "owner",
+     "team",
+     "businessService",
+     "criticality",
+     "environment",
+     "costCenter",
+     "dataClassification"
+    ],
+    "order": [
+     "declaredRecord",
+     "controlPlane",
+     "identityAndAccess",
+     "runtimeSensor",
+     "eventStore",
+     "derivedAnalyzer"
+    ]
+   },
+   "runtimeFirst": {
+    "attributes": [
+     "osVersion",
+     "kernel",
+     "listening",
+     "process",
+     "lastLogon",
+     "agentVersion",
+     "image",
+     "firmware"
+    ],
+    "order": [
+     "runtimeSensor",
+     "controlPlane",
+     "identityAndAccess",
+     "eventStore",
+     "derivedAnalyzer",
+     "declaredRecord"
+    ]
+   },
+   "identityFirst": {
+    "attributes": [
+     "mfa",
+     "privileged",
+     "memberOf",
+     "entitlement",
+     "lastAuth",
+     "keyAge"
+    ],
+    "order": [
+     "identityAndAccess",
+     "controlPlane",
+     "runtimeSensor",
+     "eventStore",
+     "derivedAnalyzer",
+     "declaredRecord"
+    ]
+   }
+  },
+  "typeDefaults": {
+   "c4": {
+    "context": [
+     "businessService",
+     "application",
+     "actor",
+     "externalSystem"
+    ],
+    "deployment": [
+     "host",
+     "vm",
+     "instance",
+     "pod",
+     "node",
+     "device",
+     "plc",
+     "hmi",
+     "endpoint",
+     "workstation",
+     "server"
+    ],
+    "otherwise": "container"
+   },
+   "layer": {
+    "identity": [
+     "user",
+     "group",
+     "role",
+     "serviceAccount",
+     "identity",
+     "key",
+     "token",
+     "policy"
+    ],
+    "network": [
+     "network",
+     "subnet",
+     "firewall",
+     "gateway",
+     "loadBalancer",
+     "vpn",
+     "switch",
+     "router",
+     "dns"
+    ],
+    "data": [
+     "database",
+     "bucket",
+     "datastore",
+     "queue",
+     "secret",
+     "vectorStore",
+     "historian",
+     "fileShare"
+    ],
+    "otherwise": "workload"
+   }
+  },
+  "reservedAttributes": [
+   "exists",
+   "validFrom",
+   "validTo",
+   "lifecycle"
+  ],
+  "operations": [
+   "analyze",
+   "layout",
+   "flow",
+   "path"
+  ]
+ }
+}
